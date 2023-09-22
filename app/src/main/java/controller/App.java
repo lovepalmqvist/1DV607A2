@@ -5,7 +5,6 @@
 package controller;
 
 import model.Club;
-import model.Member;
 import view.ConsoleUI;
 
 /**
@@ -17,23 +16,9 @@ public class App {
    * .
    */
   public static void main(String[] args) {
-    try {
-      ConsoleUI ui = new ConsoleUI();
-      Club club = new Club();
-
-      club.addMember("John Doe", "john@doe");
-      club.addMember("Kalle Anka", "KaLL3@anka");
-      club.addMember("Jonte FLores", "jonathan@flores");
-
-      for (Member member : club.getMembers()) {
-        ui.listMembersByName(member);
-      }
-
-      for (Member member : club.getMembers()) {
-        ui.listMembersByEmail(member);
-      }
-    } catch (Exception e) {
-      System.out.println(e.getMessage());
-    }
+    ConsoleUI ui = new ConsoleUI();
+    Club club = new Club();
+    Controller controller = new Controller(ui, club);
+    controller.memberMenu();
   }
 }

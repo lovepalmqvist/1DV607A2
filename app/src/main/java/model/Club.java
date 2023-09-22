@@ -12,18 +12,32 @@ public class Club {
     return members;
   }
 
+  public Integer getMemberAmount() {
+    return members.size();
+  }
+
+  public void deleteIndex(Integer index) {
+    Member toDelete = members.get(index);
+    members.remove(toDelete);
+  }
+
   /**
    * .
    */
-  public void addMember(String name, String email) {
+  public void addMember(String name, String email, String phoneNumber) {
     if (!isUniqueEmail(email)) {
       throw new IllegalArgumentException("Email must be unique.");
     }
+    // add isUnique.
 
-    members.add(new Member(getUniqueID(), name, email));
+    members.add(new Member(getUniqueId(), name, email, phoneNumber));
   }
 
-  private boolean isUniqueEmail(String email) {            
+  public void addItemIndex(Integer index, String itemName, Integer costPerDay, ItemType type, String shortDesc) {
+    members.get(index).addItem( itemName,  costPerDay,  type, shortDesc);
+  }
+
+  public boolean isUniqueEmail(String email) {            
     for (Member member : members) {
       if (member.getEmail().equalsIgnoreCase(email)) {
         return false;
@@ -33,9 +47,20 @@ public class Club {
     return true;
   }
 
-  private String getUniqueID() {
-    String ID;
-    boolean IDTaken = false;
+    public boolean isUniquePhone(String phone) {            
+    for (Member member : members) {
+      if (phone != null && member.getPhoneNumber().equalsIgnoreCase(phone)) {
+        return false;
+      }
+    }
+
+    return true;
+  }
+  
+
+  private String getUniqueId() {
+    String id;
+    boolean iDTaken = false;
     do {
       // Create a random alphanumeric string of length 6.
       StringBuilder sb = new StringBuilder();
@@ -44,19 +69,18 @@ public class Club {
         char c = (rand < 10) ? (char) ('0' + rand) : (char) ('a' + rand - 10);
         sb.append(c);
       }
-
       // Append the alphanumeric ID.
-      ID = sb.toString();
-
+      id = sb.toString();
+      
       // Check if the ID is taken.
       for (Member member : members) {
-        if (member.getID().equals(ID)) {
-          IDTaken = true;
+        if (member.getId().equals(id)) {
+          iDTaken = true;
           break;
         }
       }
       // If the ID is taken, generate a new one.
-    } while (IDTaken);
-    return ID;
+    } while (iDTaken);
+    return id;
   }
 }
