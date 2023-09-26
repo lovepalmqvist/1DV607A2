@@ -1,8 +1,7 @@
 package model;
 
 import java.util.ArrayList;
-import java.util.jar.Attributes.Name;
-
+import model.modeltypes.Name;
 import model.modeltypes.Email;
 import model.modeltypes.ItemType;
 import model.modeltypes.PhoneNumber;
@@ -17,18 +16,19 @@ public class Club {
     return members;
   }
 
+
   public Integer getMemberAmount() {
     return members.size();
   }
 
-  public void deleteIndex(Integer index) {
-    Member toDelete = members.get(index);
-    members.remove(toDelete);
+  public void delete(Member memberToDelete) {
+    members.remove(memberToDelete);
   }
 
   /**
    * .
    */
+  
   public void addMember(Name name, Email email, PhoneNumber phoneNumber) {
     if (!isUniqueEmail(email)) {
       throw new IllegalArgumentException("Email must be unique.");
@@ -38,10 +38,14 @@ public class Club {
     members.add(new Member(getUniqueId(), name, email, phoneNumber));
   }
 
-  public void addItemIndex(Integer index, String itemName, Integer costPerDay, ItemType type, String shortDesc) {
-    members.get(index).addItem( itemName,  costPerDay,  type, shortDesc);
+  public void addItemIndex(Integer index, String itemName, 
+      Integer costPerDay, ItemType type, String shortDesc) {
+    members.get(index).addItem(itemName,  costPerDay,  type, shortDesc);
   }
 
+  /**
+   * .
+   */
   public boolean isUniqueEmail(Email email) {            
     for (Member member : members) {
       if (member.getEmail().getEmailAsString().equalsIgnoreCase(email.getEmailAsString())) {
@@ -52,9 +56,13 @@ public class Club {
     return true;
   }
 
-    public boolean isUniquePhone(PhoneNumber phone) {            
+  /**
+   * Checks so that the phone numbers are unique.
+   */
+  public boolean isUniquePhone(PhoneNumber phone) {
     for (Member member : members) {
-      if (phone != null && member.getPhoneNumber().getPhoneNumberAsString().equalsIgnoreCase(phone.getPhoneNumberAsString())) {
+      if (phone != null && member.getPhoneNumber().getPhoneNumberAsString()
+          .equalsIgnoreCase(phone.getPhoneNumberAsString())) {
         return false;
       }
     }
@@ -65,7 +73,7 @@ public class Club {
 
   private String getUniqueId() {
     String id;
-    boolean iDTaken = false;
+    boolean idTaken = false;
     do {
       // Create a random alphanumeric string of length 6.
       StringBuilder sb = new StringBuilder();
@@ -80,12 +88,12 @@ public class Club {
       // Check if the ID is taken.
       for (Member member : members) {
         if (member.getId().equals(id)) {
-          iDTaken = true;
+          idTaken = true;
           break;
         }
       }
       // If the ID is taken, generate a new one.
-    } while (iDTaken);
+    } while (idTaken);
     return id;
   }
 }

@@ -1,15 +1,24 @@
 package model.modeltypes;
 
+/**
+ * Class for short description.
+ */
 public class ShortDescription {
   private String description;
+
   public ShortDescription(String description) {
-      validateItemName(description);
+    validateItemName(description);
   }
+
   private void validateItemName(String description) {
-      if (description.length() < 15) {
+    if (description.length() < 15) {
       throw new IllegalArgumentException("Item name must be at least 4 characters long.");
-      }
-      this.description = description;
+    }
+    this.description = description;
+  }
+
+  public String getDescriptionAsString() {
+    return description;
   }
     
 }

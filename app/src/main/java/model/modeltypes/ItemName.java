@@ -16,4 +16,8 @@ public class ItemName {
     }
     this.itemName = itemName;
   }
+
+  public String getItemNameAsString() {
+    return itemName;
+  }
 }

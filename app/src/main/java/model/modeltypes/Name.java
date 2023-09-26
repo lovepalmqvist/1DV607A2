@@ -24,4 +24,8 @@ public class Name {
     this.lastName = lastName;
     this.firstAndLastName = firstName + " " + lastName;
   }
+
+  public String getFirstAndLastName() {
+    return firstAndLastName;
+  }
 }

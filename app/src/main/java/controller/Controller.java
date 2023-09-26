@@ -1,12 +1,18 @@
 package controller;
 
+import java.util.ArrayList;
+
 import model.Club;
 import model.Member;
-import model.modeltypes.ItemType;
+import model.modeltypes.Email;
+import model.modeltypes.Name;
+import model.modeltypes.PhoneNumber;
+import view.ChangeableAspects;
 import view.ConsoleUi;
+import view.MenuOptions;
 
  
-class Controller {
+public class Controller {
   ConsoleUi ui;
   Club club;
 
@@ -16,61 +22,61 @@ class Controller {
   }
 
   public void memberMenu() {
-    try {
-      while (true) {
-        Integer choice = ui.showMemberMenu();
-        switch (choice) {
-          case 1:
-            addMember();
-            break;
-          case 2:
-            deleteMember();
-            break;
-          case 3:
-          // viewMemberInfo();
-            break;
-          case 4:
-            listAllMembers();
-            break;
-          case 5:
-            //listMembers(true);
-            break;
-          case 6:
-            addItemForMember();
-            break;
-          default:
-            System.out.println("Invalid choice. Please enter a valid option.");
-        }
-
+    while (true) {
+      MenuOptions option = ui.showMemberMenu();
+      switch (option) {
+        case AddMember:
+          addMember();
+          break;
+        case DeleteMember:
+          deleteMember();
+          break;
+        case ChangeMember:
+          changeMember();
+          break;
+        case ViewMemberInfo:
+          //viewMemberInfo();
+          break;
+        case ListMembersSimple:
+          listAllMembers();
+          break;
+        case ListMembersVerbose:
+          listAllMembers();
+          break;
+        case AddItem:
+          //addItemForMember();
+          break;
+        default:
+          System.out.println("Your entered option was not valid.");
+          break;
       }
-      
-      
-    } catch (Exception e) {
-      System.out.println(e.getMessage());
     }
   }
 
-  private void addMember() {
-    String name = ui.nameInput();
-    String email;
-    String phone;
+  public void addMember() {
+    Name name = ui.nameInput();
+    Email email = null; 
+    PhoneNumber phone = null;
 
-
-    while (true) {
-      phone = ui.numberInput();
-      if (club.isUniquePhone(phone)) {
-        break;
-      } 
-      // return what the problem exactly is
-    }
 
     while (true) {
       email = ui.emailInput();
-      if (club.isUniqueEmail(email)) {
+      if (club.isUniqueEmail(email) && email != null) {
         break;
-      } 
-      // return what the problem exactly is
+      } else {
+        ui.emailNotUnique();
+      }
     }
+
+    while (true) {
+      phone = ui.phoneNumberInput();
+      if (club.isUniquePhone(phone) && phone != null) {
+        break;
+      } else {
+        ui.phoneNotUnique();
+      }
+    }
+
     club.addMember(name, email, phone);
   }
 
@@ -79,7 +85,7 @@ class Controller {
       ui.listMembersByName(member);
     }
   }
-
+/* 
   private void addItemForMember() {
     ui.scannerOffset();
     Integer index = selectMember();
@@ -131,50 +137,46 @@ class Controller {
 
     club.addItemIndex(index, name, price, chosenType, shortDesc);
   }
-
+*/
   private void deleteMember() {
-    ui.scannerOffset();
-    club.deleteIndex(selectMember());
+    Iterable<Member> members = club.getMembers();
+    Member toDelete = ui.selectMember(members);
+    club.delete(toDelete);
   }
 
   private void changeMember() {
-    ui.scannerOffset();
-    Integer index = selectMember();
-    try {
-      Integer operation = Integer.parseInt(ui.changeMemberAspect());
-      switch (operation) {
-        case 1:
+    Iterable<Member> members = club.getMembers();
+    Member toChange = ui.selectMember(members);
+    ChangeableAspects aspect = ui.changeMemberAspect();
+    if (aspect == ChangeableAspects.Name) {
+      Name newName = ui.nameInput();
+      toChange.modifyName(newName);
+    } else if (aspect == ChangeableAspects.Email) {
+      Email newEmail = null;
+      while (true) {
+        newEmail = ui.emailInput();
+        if (club.isUniqueEmail(newEmail) && newEmail != null) {
           break;
-        case 2:
-          break;
-        case 3:
-          break;
-        default:
-          ui.enterValidNumber();
+        } else {
+          ui.emailNotUnique();
         }
-    } catch (NumberFormatException e) {
-      ui.enterInteger();
-    }
-  }
-
-  private Integer selectMember() {
-    Integer index = -1;
-    int i = 1;
-    for (Member member : club.getMembers()) {
-      ui.listMembers(i, member);
-      i++;
-    }
-
-    while (true) {
-      try {
-        index = Integer.parseInt(ui.selectMember()) - 1;
-        if (index >= 0 && index < club.getMemberAmount()) {
-          break;
-        }
-      } catch (NumberFormatException e) {
-        ui.enterInteger();
       }
-    }    
-    return index;
+      toChange.modifyEmail(newEmail);
+
+    } else if (aspect == ChangeableAspects.PhoneNumber) { 
+      PhoneNumber phone = null;
+      while (true) {
+        phone = ui.phoneNumberInput();
+        if (club.isUniquePhone(phone) && phone != null) {
+          break;
+        } else {
+          ui.phoneNotUnique();
+        }
+      }
+      toChange.modifyPhoneNumber(phone);
+    } 
+
+    
   }
+
 }

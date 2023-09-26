@@ -31,6 +31,22 @@ public class Member {
     this.creationDate = LocalDate.now();
   }
 
+  public void modifyName(Name name) {
+    setName(name);
+  }
+
+  public void modifyEmail(Email email) {
+    setEmail(email);
+  }
+
+  public void modifyPhoneNumber(PhoneNumber phoneNumber) {
+    setPhoneNumber(phoneNumber);
+  }
+
+  private void setName(Name name2) {
+    this.name = name2;
+  }
+
   public String getId() {
     return id;
   }
@@ -51,14 +67,15 @@ public class Member {
     return email;
   }
 
-  private void setName(Name name2) {
-    this.name = name2;
-  }
+  
 
   private void setPhoneNumber(PhoneNumber phoneNumber2) {
     this.phoneNumber = phoneNumber2;
   }
 
+  /**
+   * Adds item to member.
+   */
   public void addItem(String itemName, Integer costPerDay, ItemType type, String shortDesc) {
     Item newItem = new Item(itemName, costPerDay, type, shortDesc, this);
     items.add(newItem);

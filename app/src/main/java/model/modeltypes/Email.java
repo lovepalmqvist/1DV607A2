@@ -1,10 +1,15 @@
 package model.modeltypes;
 
+/**
+ * Email class.
+ */
 public class Email {
   private String email;
+
   public Email(String email) {
     validateEmail(email);
   }
+
   private void validateEmail(String email) {
     if (!email.contains("@")) {
       throw new IllegalArgumentException("Email must contain @");
@@ -18,7 +23,7 @@ public class Email {
     this.email = email.toLowerCase();
   }
 
-  public String getEmail() {
+  public String getEmailAsString() {
     return email;
   }
 }
