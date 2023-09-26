@@ -1,4 +1,4 @@
-package model;
+package model.modeltypes;
 
 public enum ItemType {
     Tool,

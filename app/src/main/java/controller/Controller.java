@@ -1,32 +1,22 @@
 package controller;
 
-import java.io.Console;
-
 import model.Club;
-import model.Item;
-import model.ItemType;
 import model.Member;
-import view.ConsoleUI;
+import model.modeltypes.ItemType;
+import view.ConsoleUi;
 
  
 class Controller {
-  ConsoleUI ui;
+  ConsoleUi ui;
   Club club;
 
-  Controller(ConsoleUI ui, Club club) {
+  Controller(ConsoleUi ui, Club club) {
     this.ui = ui;
     this.club = club;
   }
 
   public void memberMenu() {
     try {
-
-
-      club.addMember("John Doe", "john@doe", "0709123123");
-      club.addMember("Kalle Anka", "KaLL3@anka", "0709123323");
-      club.addMember("Jonte FLores", "jonathan@flores", "hej123123");
-      
-
       while (true) {
         Integer choice = ui.showMemberMenu();
         switch (choice) {
@@ -104,7 +94,7 @@ class Controller {
         ui.enterInteger();
       }
     }
-    while (true){
+    while (true) {
       try {
         price = Integer.parseInt(ui.inputPrice());
         break;

@@ -1,10 +1,13 @@
 package model;
 import java.time.LocalDate;
 
+import model.modeltypes.ItemName;
+import model.modeltypes.ItemType;
+
 
 public class Item {
   private String shortDescription;
-  private String name; 
+  private ItemName name; 
   private LocalDate creationDate;
   private Integer costPerDay;
   private Member owner;
@@ -20,12 +23,15 @@ public class Item {
   }
 
   private void setName(String name) {
-    this.name = name;
+    ItemName itemName = new ItemName(name); 
+    this.name = itemName;
   }
 
-  public String getName() {
+  public ItemName getName() {
     return name;
   }
+  
+  
 
   private void setShortDesc(String shortDesc) {
     this.shortDescription = shortDesc;

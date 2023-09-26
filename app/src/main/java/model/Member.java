@@ -2,15 +2,19 @@ package model;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import model.modeltypes.Email;
+import model.modeltypes.ItemType;
+import model.modeltypes.Name;
+import model.modeltypes.PhoneNumber;
 
 /**
  * .
  */
 public class Member {
   private String id;
-  private String name;
-  private String email;
-  private String phoneNumber;
+  private Name name;
+  private Email email;
+  private PhoneNumber phoneNumber;
   private LocalDate creationDate;
   private Integer credits = 0;
   private ArrayList<Item> items = new ArrayList<>();
@@ -18,7 +22,7 @@ public class Member {
   /**
    * .
    */
-  public Member(String id, String name, String email, String phoneNumber) {
+  public Member(String id, Name name, Email email, PhoneNumber phoneNumber) {
     // Must be unique.
     this.id = id;
     setName(name);
@@ -31,7 +35,7 @@ public class Member {
     return id;
   }
 
-  public String getPhoneNumber() {
+  public PhoneNumber getPhoneNumber() {
     return phoneNumber;
   }
 
@@ -39,38 +43,20 @@ public class Member {
     return creationDate;
   }
 
-  public String getName() {
+  public Name getName() {
     return name;
   }
 
-  public String getEmail() {
+  public Email getEmail() {
     return email;
   }
 
-  private void setName(String name) {
-    if (!(name instanceof String)) {
-      throw new IllegalArgumentException("Name must be a string.");
-    }
-
-    if (name.length() < 2) {
-      throw new IllegalArgumentException("Name must be at least 2 characters long.");
-    }       
-    this.name = name;
+  private void setName(Name name2) {
+    this.name = name2;
   }
 
-  private void setPhoneNumber(String phoneNumber) {
-    if (!(phoneNumber instanceof String)) {
-      throw new IllegalArgumentException("Phone number must be a string.");
-    }
-
-    if (phoneNumber.length() > 11) {
-      throw new IllegalArgumentException("Phone number must be below 12.");
-    }
-
-    if (phoneNumber.length() < 7) {
-      throw new IllegalArgumentException("Phone number must be above 6");
-    }
-    this.phoneNumber = phoneNumber;
+  private void setPhoneNumber(PhoneNumber phoneNumber2) {
+    this.phoneNumber = phoneNumber2;
   }
 
   public void addItem(String itemName, Integer costPerDay, ItemType type, String shortDesc) {
@@ -81,28 +67,13 @@ public class Member {
   }
 
   private void addCredits(Integer addCredits) {
-    this.credits = this.credits;
+    this.credits = addCredits;
   }
 
 
-  private void setEmail(String email) {
-    if (!(email instanceof String)) {
-      throw new IllegalArgumentException("Email must be a string.");
-    }
-
-    if (email.length() < 2) {
-      throw new IllegalArgumentException("Email must be at least 2 characters long.");
-    }
-
-    if (email.length() > 100) {
-      throw new IllegalArgumentException("Email must be at most 100 characters long.");
-    }
-
-    if (!email.contains("@")) {
-      throw new IllegalArgumentException("Email must contain @.");
-    }
+  private void setEmail(Email email2) {
 
     // Convert email to lowercase.
-    this.email = email.toLowerCase();
+    this.email = email2;
   }
 }

@@ -1,6 +1,11 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.jar.Attributes.Name;
+
+import model.modeltypes.Email;
+import model.modeltypes.ItemType;
+import model.modeltypes.PhoneNumber;
 
 /**
  * .
@@ -24,7 +29,7 @@ public class Club {
   /**
    * .
    */
-  public void addMember(String name, String email, String phoneNumber) {
+  public void addMember(Name name, Email email, PhoneNumber phoneNumber) {
     if (!isUniqueEmail(email)) {
       throw new IllegalArgumentException("Email must be unique.");
     }
@@ -37,9 +42,9 @@ public class Club {
     members.get(index).addItem( itemName,  costPerDay,  type, shortDesc);
   }
 
-  public boolean isUniqueEmail(String email) {            
+  public boolean isUniqueEmail(Email email) {            
     for (Member member : members) {
-      if (member.getEmail().equalsIgnoreCase(email)) {
+      if (member.getEmail().getEmailAsString().equalsIgnoreCase(email.getEmailAsString())) {
         return false;
       }
     }
@@ -47,9 +52,9 @@ public class Club {
     return true;
   }
 
-    public boolean isUniquePhone(String phone) {            
+    public boolean isUniquePhone(PhoneNumber phone) {            
     for (Member member : members) {
-      if (phone != null && member.getPhoneNumber().equalsIgnoreCase(phone)) {
+      if (phone != null && member.getPhoneNumber().getPhoneNumberAsString().equalsIgnoreCase(phone.getPhoneNumberAsString())) {
         return false;
       }
     }

@@ -5,7 +5,7 @@
 package controller;
 
 import model.Club;
-import view.ConsoleUI;
+import view.ConsoleUi;
 
 /**
  * .
@@ -16,7 +16,7 @@ public class App {
    * .
    */
   public static void main(String[] args) {
-    ConsoleUI ui = new ConsoleUI();
+    ConsoleUi ui = new ConsoleUi();
     Club club = new Club();
     Controller controller = new Controller(ui, club);
     controller.memberMenu();
