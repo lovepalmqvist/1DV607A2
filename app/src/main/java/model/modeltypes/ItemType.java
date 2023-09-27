@@ -1,5 +1,8 @@
 package model.modeltypes;
 
+/**
+ * .
+ */
 public enum ItemType {
     Tool,
     Vehicle,
@@ -7,4 +10,4 @@ public enum ItemType {
     Toy,
     Sport,
     Other
-  }
+}

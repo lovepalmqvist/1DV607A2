@@ -1,8 +1,5 @@
 package view;
 
-import controller.Controller;
-import view.ChangeableAspects;
-
 import java.util.Iterator;
 import java.util.Scanner;
 import model.Member;
@@ -68,6 +65,9 @@ public class ConsoleUi {
     return MenuOptions.Invalid;
   }
 
+  /**
+   * .
+   */
   public ChangeableAspects changeMemberAspect() {
     System.out.println("\nOptions:");
     System.out.println("1. Change name");
@@ -99,7 +99,9 @@ public class ConsoleUi {
     return ChangeableAspects.Invalid;
   }
 
-  
+  /**
+   * .
+   */
   public Name nameInput() {
     String firstName;
     String lastName;
@@ -118,6 +120,9 @@ public class ConsoleUi {
     return name;
   }
 
+  /**
+   * .
+   */
   public String numberInput() {
     System.out.println("Please enter your phone number");
     scanner.nextLine(); // Consume newline character
@@ -143,6 +148,9 @@ public class ConsoleUi {
     return emailObject;
   }
 
+  /**
+   * Gets phone number input.
+   */
   public PhoneNumber phoneNumberInput() {
     String phoneNumber;
     PhoneNumber phoneNumberObject = null;
@@ -157,6 +165,9 @@ public class ConsoleUi {
     return phoneNumberObject;
   }
 
+  /**
+   * .
+   */
   public Member selectMember(Iterable<Member> members) {
     System.out.println("Please select the id to select a member");
     int i = 1;
@@ -172,7 +183,7 @@ public class ConsoleUi {
       } catch (Exception e) {
         System.out.println("Invalid input:, please enter an integer.");
       }
-      if(input < 1 && input > i){
+      if (input < 1 && input > i) {
         System.out.println("Please input an option within the range");
       }
     } while (input < 1 && input > i);
@@ -186,7 +197,7 @@ public class ConsoleUi {
       memberToUse = iterator.next();
 
       if (input == index) {
-          break;
+        break;
       }
       index++;
     }
@@ -197,7 +208,9 @@ public class ConsoleUi {
     return memberToUse;
   }
 
-
+  /**
+   * .
+   */
   public String whatType(ItemType[] allItemTypes) {
     System.out.println("\nOptions:");
     int i = 1;

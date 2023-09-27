@@ -1,9 +1,9 @@
 package model;
 
 import java.util.ArrayList;
-import model.modeltypes.Name;
 import model.modeltypes.Email;
 import model.modeltypes.ItemType;
+import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
 
 /**
