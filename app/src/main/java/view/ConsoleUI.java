@@ -78,7 +78,7 @@ public class ConsoleUi {
 
     do {
       try {
-        choice = Integer.parseInt(System.console().readLine("Please enter your option\n"));
+        choice = Integer.parseInt(System.console().readLine("Please enter your option:\n"));
       } catch (Exception e) {
         System.out.println("Invalid input:, please enter an integer.");
       }
@@ -108,8 +108,8 @@ public class ConsoleUi {
     Name name = null;
     do {
       try {
-        firstName = System.console().readLine("Please enter your first name\n");
-        lastName = System.console().readLine("Please enter your last name\n");
+        firstName = System.console().readLine("\nPlease enter your first name:\n");
+        lastName = System.console().readLine("\nPlease enter your last name:\n");
         name = new Name(firstName, lastName);
       } catch (Exception e) {
         System.out.println("Invalid input: " + e.getMessage());
@@ -139,7 +139,7 @@ public class ConsoleUi {
     Email emailObject = null;
     do {
       try {
-        email = System.console().readLine("Please enter your email");
+        email = System.console().readLine("\nPlease enter your email:\n");
         emailObject = new Email(email);
       } catch (Exception e) {
         System.out.println("Invalid input: " + e.getMessage());
@@ -156,7 +156,7 @@ public class ConsoleUi {
     PhoneNumber phoneNumberObject = null;
     do {
       try {
-        phoneNumber = System.console().readLine("Please enter your phone number");
+        phoneNumber = System.console().readLine("\nPlease enter your phone number:\n");
         phoneNumberObject = new PhoneNumber(phoneNumber);
       } catch (Exception e) {
         System.out.println("Invalid input: " + e.getMessage());
@@ -169,7 +169,7 @@ public class ConsoleUi {
    * .
    */
   public Member selectMember(Iterable<Member> members) {
-    System.out.println("Please select the id to select a member");
+    System.out.println("\nPlease select the id to select a member");
     int i = 1;
     int input = 0;
     for (Member member : members) {
@@ -231,7 +231,17 @@ public class ConsoleUi {
   public void phoneNotUnique() {
     System.out.println("Phone number is not unique");
   }
-
-
+  public void memberAddedPrint() {
+    System.out.println("\n-- New member added successfully! --");
+  }
+  public void memberChangedNamePrint() {
+    System.out.println("\n-- Member name changed successfully! --");
+  }
+  public void memberChangedEmailPrint() {
+    System.out.println("\n-- Member Email changed successfully! --");
+  }
+  public void memberChangedPhonePrint() {
+    System.out.println("\n-- Member Phonenumber changed successfully! --");
+  }
 
 }

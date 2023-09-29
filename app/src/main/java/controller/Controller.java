@@ -84,6 +84,7 @@ public class Controller {
     }
 
     club.addMember(name, email, phone);
+    ui.memberAddedPrint();
   }
 
   private void listAllMembers() {
@@ -158,6 +159,7 @@ public class Controller {
     if (aspect == ChangeableAspects.Name) {
       Name newName = ui.nameInput();
       toChange.modifyName(newName);
+      ui.memberChangedNamePrint();
     } else if (aspect == ChangeableAspects.Email) {
       Email newEmail = null;
       while (true) {
@@ -169,6 +171,7 @@ public class Controller {
         }
       }
       toChange.modifyEmail(newEmail);
+      ui.memberChangedEmailPrint();
 
     } else if (aspect == ChangeableAspects.PhoneNumber) { 
       PhoneNumber phone = null;
@@ -181,6 +184,7 @@ public class Controller {
         }
       }
       toChange.modifyPhoneNumber(phone);
+      ui.memberChangedPhonePrint();
     } 
 
     
