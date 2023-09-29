@@ -41,6 +41,7 @@ public class ConsoleUi {
     
     try {
       int choice = scanner.nextInt();
+      scanner.nextLine(); // Consume newline character to prevent null return for scanner.
       switch (choice) {
         case 1:
           return MenuOptions.AddMember;

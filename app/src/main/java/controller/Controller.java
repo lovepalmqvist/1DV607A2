@@ -50,7 +50,7 @@ public class Controller {
           //addItemForMember();
           break;
         default:
-          System.out.println("Your entered option was not valid.");
+          System.out.println("Your entered option was not valid."); // This shouldn't print here. case Invalid?
           break;
       }
     }
