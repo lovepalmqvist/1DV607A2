@@ -1,5 +1,9 @@
 package view;
 
+
+/**
+ * Options for the main menu.
+ */
 public enum MenuOptions {
     AddMember,
     DeleteMember,
@@ -9,4 +13,4 @@ public enum MenuOptions {
     AddItem,
     Invalid,
     ChangeMember
-  }
+}

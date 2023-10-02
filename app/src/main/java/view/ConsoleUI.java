@@ -1,8 +1,5 @@
 package view;
 
-import controller.Controller;
-import view.ChangeableAspects;
-
 import java.util.Iterator;
 import java.util.Scanner;
 import model.Member;
@@ -18,7 +15,8 @@ public class ConsoleUi {
   Scanner scanner = new Scanner(System.in);
 
   public void listMembersByName(Member member) {
-    System.out.println(member.getName().getFirstAndLastName() + " " + member.getEmail().getEmailAsString());
+    System.out.println(member.getName().getFirstAndLastName()
+        + " " + member.getEmail().getEmailAsString());
   }
 
   public void listMembers(Integer i, Member member) {
@@ -41,7 +39,7 @@ public class ConsoleUi {
     System.out.println("5. List Members (Verbose)");
     System.out.println("6. Change Member");
     System.out.print("Enter your choice: ");
-    
+
     try {
       int choice = scanner.nextInt();
       switch (choice) {
@@ -54,7 +52,7 @@ public class ConsoleUi {
         case 4:
           return MenuOptions.ListMembersSimple;
         case 5:
-          //listMembers(true);
+          // listMembers(true);
           break;
         case 6:
           return MenuOptions.ChangeMember;
@@ -68,12 +66,15 @@ public class ConsoleUi {
     return MenuOptions.Invalid;
   }
 
+  /**
+   * Selects the aspect to change.
+   */
   public ChangeableAspects changeMemberAspect() {
     System.out.println("\nOptions:");
     System.out.println("1. Change name");
     System.out.println("2. Change phone number");
     System.out.println("3. Change email");
-    
+
     int choice = 0;
 
     do {
@@ -93,13 +94,15 @@ public class ConsoleUi {
         case 3:
           return ChangeableAspects.Email;
         default:
-          System.out.println("Invalid choice. Please enter a valid option.");  
+          System.out.println("Invalid choice. Please enter a valid option.");
       }
     } while (choice < 1 || choice > 3 || choice == 0);
     return ChangeableAspects.Invalid;
   }
 
-  
+  /**
+   * Gets name input.
+   */
   public Name nameInput() {
     String firstName;
     String lastName;
@@ -114,16 +117,7 @@ public class ConsoleUi {
       }
     } while (name == null);
 
-      
     return name;
-  }
-
-  public String numberInput() {
-    System.out.println("Please enter your phone number");
-    scanner.nextLine(); // Consume newline character
-    String choice = scanner.nextLine();
-    return choice;
-    
   }
 
   /**
@@ -143,6 +137,9 @@ public class ConsoleUi {
     return emailObject;
   }
 
+  /**
+   * Gets phone number input.
+   */
   public PhoneNumber phoneNumberInput() {
     String phoneNumber;
     PhoneNumber phoneNumberObject = null;
@@ -157,6 +154,9 @@ public class ConsoleUi {
     return phoneNumberObject;
   }
 
+  /**
+   * Selects a member.
+   */
   public Member selectMember(Iterable<Member> members) {
     System.out.println("Please select the id to select a member");
     int i = 1;
@@ -172,7 +172,7 @@ public class ConsoleUi {
       } catch (Exception e) {
         System.out.println("Invalid input:, please enter an integer.");
       }
-      if(input < 1 && input > i){
+      if (input < 1 && input > i) {
         System.out.println("Please input an option within the range");
       }
     } while (input < 1 && input > i);
@@ -186,17 +186,13 @@ public class ConsoleUi {
       memberToUse = iterator.next();
 
       if (input == index) {
-          break;
+        break;
       }
       index++;
     }
 
-
-
-
     return memberToUse;
   }
-
 
   public String whatType(ItemType[] allItemTypes) {
     System.out.println("\nOptions:");
@@ -218,7 +214,5 @@ public class ConsoleUi {
   public void phoneNotUnique() {
     System.out.println("Phone number is not unique");
   }
-
-
 
 }

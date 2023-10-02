@@ -1,7 +1,5 @@
 package controller;
 
-import java.util.ArrayList;
-
 import model.Club;
 import model.Member;
 import model.modeltypes.Email;
@@ -12,6 +10,9 @@ import view.ConsoleUi;
 import view.MenuOptions;
 
  
+/**
+ * The main controller class.
+ */
 public class Controller {
   ConsoleUi ui;
   Club club;
@@ -21,6 +22,9 @@ public class Controller {
     this.club = club;
   }
 
+  /**
+   * Main menu.
+   */
   public void memberMenu() {
     while (true) {
       MenuOptions option = ui.showMemberMenu();
@@ -53,6 +57,9 @@ public class Controller {
     }
   }
 
+  /**
+   * Adds a member to the club.
+   */
   public void addMember() {
     Name name = ui.nameInput();
     Email email = null; 
@@ -85,7 +92,7 @@ public class Controller {
       ui.listMembersByName(member);
     }
   }
-/* 
+  /* 
   private void addItemForMember() {
     ui.scannerOffset();
     Integer index = selectMember();
