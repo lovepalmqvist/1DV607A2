@@ -12,7 +12,7 @@ public class ShortDescription {
 
   private void validateItemName(String description) {
     if (description.length() < 15) {
-      throw new IllegalArgumentException("Item name must be at least 4 characters long.");
+      throw new IllegalArgumentException("The description must be over 15 characters long.");
     }
     this.description = description;
   }

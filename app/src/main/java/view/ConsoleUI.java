@@ -4,9 +4,11 @@ import java.util.Iterator;
 import java.util.Scanner;
 import model.Member;
 import model.modeltypes.Email;
+import model.modeltypes.ItemName;
 import model.modeltypes.ItemType;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
+import model.modeltypes.ShortDescription;
 
 /**
  * The console.
@@ -16,7 +18,7 @@ public class ConsoleUi {
 
   public void listMembersByName(Member member) {
     System.out.println(member.getName().getFirstAndLastName()
-        + " " + member.getEmail().getEmailAsString());
+        + " " + member.getEmail().getEmailAsString() + " Credits:" + member.getCredits() + " Nr of items: " + member.getItems().size());
   }
 
   public void listMembers(Integer i, Member member) {
@@ -38,6 +40,7 @@ public class ConsoleUi {
     System.out.println("4. List Members (Simple)");
     System.out.println("5. List Members (Verbose)");
     System.out.println("6. Change Member");
+    System.out.println("7. Add item for a member");
     System.out.print("Enter your choice: ");
 
     try {
@@ -53,10 +56,11 @@ public class ConsoleUi {
         case 4:
           return MenuOptions.ListMembersSimple;
         case 5:
-          // listMembers(true);
-          break;
+          return MenuOptions.ListMembersVerbose;
         case 6:
           return MenuOptions.ChangeMember;
+        case 7:
+          return MenuOptions.AddItem;
         default:
           System.out.println("Invalid choice. Please enter a valid option.");
           return MenuOptions.Invalid;
@@ -121,6 +125,68 @@ public class ConsoleUi {
     return name;
   }
 
+  public ItemName itemName() {
+    String name = null;
+    ItemName itemname = null;
+    do {
+      try {
+        name = System.console().readLine("\nPlease enter the items name:\n");
+        itemname = new ItemName(name);
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (name == null);
+    return itemname;
+  }
+
+    public ItemType itemType() {
+    ItemType itemname = null;
+
+    ItemType[] itemTypes = ItemType.values();
+    for (int i = 0; i < itemTypes.length; i++) {
+      System.out.println((i + 1) + ". " + itemTypes[i]);
+    }
+    System.out.print("Enter the number of your choice: ");
+    do {
+      try {
+        Integer choice =Integer.parseInt(System.console().readLine("\nPlease enter what type of item it is\n"));
+        ItemType selectedType = itemTypes[choice - 1];
+        return selectedType;
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (true);
+  }
+
+  public Double costPerDay() {
+    Double costPerDay = null;
+    do {
+      try {
+        Double choice = Double.parseDouble(System.console().readLine("\nEnter the desired cost per day: \n"));
+        if (choice < 0) {
+          System.out.println("Invalid input: please enter value above 0");
+        } else {
+          return choice;
+        }
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (true);    
+  }
+
+  public ShortDescription shortDescription() {
+    do {
+      try {
+        String choice = System.console().readLine("\nDescribe your item in short terms.\n");
+        ShortDescription shortDesc = new ShortDescription(choice);
+        return shortDesc;
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (true);
+  }
+
+
   /**
    * .
    */
@@ -131,7 +197,6 @@ public class ConsoleUi {
     return choice;
     
   }
-
   /**
    * Gets email input.
    */
@@ -166,13 +231,16 @@ public class ConsoleUi {
     return phoneNumberObject;
   }
 
+
   /**
    * Selects a member.
    */
+  
   public Member selectMember(Iterable<Member> members) {
     System.out.println("\nPlease select the id to select a member");
     int i = 1;
     int input = 0;
+    Iterator<Member> iterator = members.iterator();
     for (Member member : members) {
       listMembers(i, member);
       i++;
@@ -189,7 +257,6 @@ public class ConsoleUi {
       }
     } while (input < 1 && input > i);
 
-    Iterator<Member> iterator = members.iterator();
     input = input - 1;
     int index = 0;
     Member memberToUse = null;
@@ -220,6 +287,10 @@ public class ConsoleUi {
     System.out.print("Enter your choice: ");
     String choice = scanner.nextLine();
     return choice;
+  }
+
+  public void noMembersPrint() {
+    System.out.println("No members available.");
   }
 
   public void emailNotUnique() {

@@ -3,6 +3,7 @@ package model;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import model.modeltypes.Email;
+import model.modeltypes.ItemName;
 import model.modeltypes.ItemType;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
@@ -76,10 +77,8 @@ public class Member {
   /**
    * Adds item to member.
    */
-  public void addItem(String itemName, Integer costPerDay, ItemType type, String shortDesc) {
-    Item newItem = new Item(itemName, costPerDay, type, shortDesc, this);
+  public void addItem(Item newItem) {
     items.add(newItem);
-
     addCredits(100);
   }
 
@@ -92,5 +91,13 @@ public class Member {
 
     // Convert email to lowercase.
     this.email = email2;
+  }
+
+  public Integer getCredits() {
+    return credits;
+  }
+
+  public ArrayList<Item> getItems() {
+    return items;
   }
 }
