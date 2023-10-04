@@ -68,10 +68,31 @@ public class Controller {
         case AdvanceDay:
           club.advanceDay();
           break;
+        case ViewItemInfo:
+          viewItemInfo();
+          break;
         default:
           break;
       }
     }
+  }
+
+  private void viewItemInfo() {
+    ArrayList<Item> items = new ArrayList<>();
+    for (Member member : club.getMembers()) {
+      for (Item item : member.getItems()) {
+        items.add(item);
+      }
+    }
+    if (items.size() == 0) {
+      ui.noItemsPrint();
+      return;
+    }
+    Item toView = ui.selectItem(items);
+    if (toView == null) {
+      return;
+    }
+    ui.viewItemInfo(toView);
   }
 
   private void viewMemberInfo() {

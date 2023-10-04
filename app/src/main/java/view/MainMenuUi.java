@@ -141,6 +141,7 @@ public class MainMenuUi {
     System.out.println("9. Delete Item");
     System.out.println("10. Change item");
     System.out.println("11. Advance day");
+    System.out.println("12. View Item Info");
 
     try {
       int choice = Integer.parseInt(System.console().readLine("Enter your choice:\n"));
@@ -167,6 +168,8 @@ public class MainMenuUi {
           return MenuOptions.ChangeItem;
         case 11:
           return MenuOptions.AdvanceDay;
+        case 12:
+          return MenuOptions.ViewItemInfo;
         default:
           System.out.println("Invalid choice. Please enter a valid option.");
           return MenuOptions.Invalid;
@@ -397,7 +400,8 @@ public class MainMenuUi {
     for (Contract contract : member.getContracts()) {
       if (contract.getBorrower() == member) {
         System.out.println("\n  -" + contract.getItem().getName().getItemNameAsString() + " is loaned from "
-            + contract.getLender().getName().getFirstAndLastName() + " for " + contract.getDays() + " days.");
+            + contract.getLender().getName().getFirstAndLastName() + " between day " + contract.getStartDate()
+            + " and " + contract.getEndDate());
       }
     }
   }
@@ -421,6 +425,15 @@ public class MainMenuUi {
              + item.getType() + ", Status: Available for lending.");
       }
     }
+  }
+
+  /**
+   * NEED TO BE ABLE TO SEE CONTRACTS.
+   */
+  public void viewItemInfo(Item item) {
+    System.out.print("  -" + item.getName().getItemNameAsString() + ", Cost:" + item.getCost() + ", Type:"
+        + item.getType() + ", Short descritpion: " + item.getShortDesc() + ", Owner: "
+        + item.getOwner().getName().getFirstAndLastName() + ", Creation date: " + item.getCreationDate() + "\n");
   }
 
   public void noItemsYouAffordPrint() {

@@ -16,5 +16,6 @@ public enum MenuOptions {
     ChangeMember,
     StartContract,
     ChangeItem,
-    AdvanceDay
+    AdvanceDay,
+    ViewItemInfo
 }
