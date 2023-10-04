@@ -1,0 +1,473 @@
+package view;
+
+import java.util.Iterator;
+
+import model.Contract;
+import model.Item;
+import model.Member;
+import model.enums.ChangeableAspects;
+import model.enums.ChangeableItemTypes;
+import model.enums.ItemType;
+import model.enums.MenuOptions;
+import model.interfaces.Selectable;
+import model.interfaces.SimpleInput;
+import model.modeltypes.Email;
+import model.modeltypes.ItemName;
+import model.modeltypes.Name;
+import model.modeltypes.PhoneNumber;
+import model.modeltypes.ShortDescription;
+
+/**
+ * The console.
+ */
+public class MainMenuUi {
+  
+  interface simpleConstructor<T> {
+    T construct(String str);
+  }
+
+  /**
+   * .
+   */
+  public void listMembersByName(Member member) {
+    System.out.println(member.getName().getFirstAndLastName()
+        + ", " + member.getEmail().getEmailAsString() + ", Items registred: " + member.getItems().size() 
+        + ", Credits: " + Double.toString(member.getCredits()));
+  }
+
+  public void listMembers(Integer i, Member member) {
+    System.out.println(i + ". " + member.getName().getFirstAndLastName());
+  }
+
+  public void listItems(Integer i, Item item) {
+    System.out.println(i + ". " + item.getName().getItemNameAsString());
+  }
+
+  public void listMembersByEmail(Member member) {
+    System.out.println(member.getEmail() + " " + member.getName());
+  }
+  public void listMemberItem(Integer i, Selectable memberItemParent) {
+    System.out.println(i + ". " + memberItemParent.getObjectName());
+  }
+
+  public void noMembersPrint() {
+    System.out.println("No members available.");
+  }
+
+  /**
+   * .
+   */
+  public ItemType itemType() {
+
+    ItemType[] itemTypes = ItemType.values();
+    for (int i = 0; i < itemTypes.length; i++) {
+      System.out.println((i + 1) + ". " + itemTypes[i]);
+    }
+    System.out.print("Enter the number of your choice: ");
+    do {
+      try {
+        Integer choice = Integer.parseInt(System.console().readLine("\nPlease enter what type of item it is\n"));
+        ItemType selectedType = itemTypes[choice - 1];
+        return selectedType;
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (true);
+  }
+
+  /**
+   * .
+   */
+  public Double costPerDay() {
+    do {
+      try {
+        Double choice = Double.parseDouble(System.console().readLine("\nEnter the desired cost per day: \n"));
+        if (choice < 0) {
+          System.out.println("Invalid input: please enter value above 0");
+        } else {
+          return choice;
+        }
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (true);
+  }
+
+  /**
+   * .
+   */
+  public ShortDescription shortDescription() {
+    do {
+      try {
+        String choice = System.console().readLine("\nDescribe your item in short terms.\n");
+        ShortDescription shortDesc = new ShortDescription(choice);
+        return shortDesc;
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (true);
+  }
+
+  /**
+   * .
+   */
+  public ItemName itemName() {
+    String name = null;
+    ItemName itemname = null;
+    do {
+      try {
+        name = System.console().readLine("\nPlease enter the items name:\n");
+        itemname = new ItemName(name);
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (name == null);
+    return itemname;
+  }
+
+  /**
+   * Shows the main menu.
+   */
+  public MenuOptions showMemberMenu() {
+    System.out.println("\nOptions:");
+    System.out.println("1. Add Member");
+    System.out.println("2. Delete Member");
+    System.out.println("3. View Member Info");
+    System.out.println("4. List Members (Simple)");
+    System.out.println("5. List Members (Verbose)");
+    System.out.println("6. Change Member");
+    System.out.println("7. Add Item");
+    System.out.println("8. Start a new lending contract");
+    System.out.println("9. Delete Item");
+    System.out.println("10. Change item");
+    System.out.println("11. Advance day");
+    System.out.print("Enter your choice: ");
+
+    try {
+      int choice = Integer.parseInt(System.console().readLine());
+      switch (choice) {
+        case 1:
+          return MenuOptions.AddMember;
+        case 2:
+          return MenuOptions.DeleteMember;
+        case 3:
+          return MenuOptions.ViewMemberInfo;
+        case 4:
+          return MenuOptions.ListMembersSimple;
+        case 5:
+          return MenuOptions.ListMembersVerbose;
+        case 6:
+          return MenuOptions.ChangeMember;
+        case 7:
+          return MenuOptions.AddItem;
+        case 8:
+          return MenuOptions.StartContract;
+        case 9:
+          return MenuOptions.DeleteItem;
+        case 10:
+          return MenuOptions.ChangeItem;
+        case 11:
+          return MenuOptions.AdvanceDay;
+        default:
+          System.out.println("Invalid choice. Please enter a valid option.");
+          return MenuOptions.Invalid;
+      }
+    } catch (Exception e) {
+      System.out.println(e.getMessage());
+    }
+    return MenuOptions.Invalid;
+  }
+
+  /**
+   * Selects the aspect to change.
+   */
+  public ChangeableAspects changeMemberAspect() {
+    System.out.println("\nOptions:");
+    System.out.println("1. Change name");
+    System.out.println("2. Change phone number");
+    System.out.println("3. Change email");
+
+    int choice = 0;
+
+    do {
+      try {
+        choice = Integer.parseInt(System.console().readLine("Please enter your option:\n"));
+      } catch (Exception e) {
+        System.out.println("Invalid input:, please enter an integer.");
+      }
+      if (choice < 1 && choice > 3) {
+        System.out.println("Please input an option within the range");
+      }
+      switch (choice) {
+        case 1:
+          return ChangeableAspects.Name;
+        case 2:
+          return ChangeableAspects.PhoneNumber;
+        case 3:
+          return ChangeableAspects.Email;
+        default:
+          System.out.println("Invalid choice. Please enter a valid option.");
+      }
+    } while (choice < 1 || choice > 3 || choice == 0);
+    return ChangeableAspects.Invalid;
+  }
+
+  /**
+   * Gets name input.
+   */
+  public Name nameInput() {
+    String firstName;
+    String lastName;
+    Name name = null;
+    do {
+      try {
+        firstName = System.console().readLine("\nPlease enter your first name:\n");
+        lastName = System.console().readLine("\nPlease enter your last name:\n");
+        name = new Name(firstName, lastName);
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (name == null);
+
+    return name;
+  }
+
+
+
+  /**
+   * Gets phone number input.
+   */
+  private <T extends SimpleInput> T selectSimple(simpleConstructor<T> constructor, String prompt) {
+    String str;
+    T objectToUse = null;
+    do {
+      try {
+        str = System.console().readLine(prompt);
+        objectToUse = constructor.construct(str);
+      } catch (Exception e) {
+        System.out.println("Invalid input: " + e.getMessage());
+      }
+    } while (objectToUse == null);
+    return objectToUse;
+  }
+
+  public PhoneNumber phoneNumberInput() {
+    return selectSimple(str -> new PhoneNumber(str), "Enter your phone number:");
+  }
+
+  public Email emailInput() {
+    return selectSimple(str -> new Email(str), "Enter your email:");
+  }
+
+
+
+  /**
+   * .
+   */
+  
+
+
+  private <T extends Selectable> T selectType(Iterable<T> items, String prompt) {
+    System.out.println(prompt);
+    int i = 1;
+    int input = 0;
+    for (Selectable item : items) {
+      listMemberItem(i, item);
+      i++;
+    }
+
+    do {
+      try {
+        input = Integer.parseInt(System.console().readLine());
+      } catch (Exception e) {
+        System.out.println("Invalid input:, please enter an integer.");
+      }
+      if (input < 1 && input > i) {
+        System.out.println("Please input an option within the range");
+      }
+    } while (input < 1 && input > i);
+
+    Iterator<T> iterator = items.iterator();
+    input = input - 1;
+    int index = 0;
+    T itemToUse = null;
+
+    while (input < i) {
+      itemToUse = iterator.next();
+      if (input == index) {
+        break;
+      }
+      index++;
+    }
+
+    return itemToUse;
+
+  }
+
+  /**
+   * Selects a member.
+   */
+  public Member selectMember(Iterable<Member> members) {
+    return selectType(members, "Enter the members number to choose:");
+  }
+
+  public Item selectItem(Iterable<Item> items) {
+    return selectType(items, "Enter the items number to choose:");
+  }
+
+  public void emailNotUnique() {
+    System.out.println("Email is not unique");
+  }
+
+  public void phoneNotUnique() {
+    System.out.println("Phone number is not unique");
+  }
+
+  public void memberAddedPrint() {
+    System.out.println("\n-- New member added successfully! --");
+  }
+
+  public void memberChangedNamePrint() {
+    System.out.println("\n-- Member name changed successfully! --");
+  }
+
+  public void memberChangedEmailPrint() {
+    System.out.println("\n-- Member Email changed successfully! --");
+  }
+
+  public void memberChangedPhonePrint() {
+    System.out.println("\n-- Member Phonenumber changed successfully! --");
+  }
+
+  public void noItemsPrint() {
+    System.out.println("No items available.");
+  }
+
+  /**
+   * .
+   */
+  public ChangeableItemTypes changeItemAspect() {
+
+    System.out.println("\nPlease enter your option:");
+    System.out.println("1. Change name");
+    System.out.println("2. Change Cost");
+    System.out.println("3. Change Item type");
+    System.out.println("4. Short description");
+
+
+    int choice = 0;
+
+    do {
+      try {
+        choice = Integer.parseInt(System.console().readLine());
+      } catch (Exception e) {
+        System.out.println("Invalid input:, please enter an integer.");
+      }
+      if (choice < 1 && choice > 4) {
+        System.out.println("Please input an option within the range");
+      }
+
+      switch (choice) {
+        case 1:
+          return ChangeableItemTypes.Name;
+        case 2:
+          return ChangeableItemTypes.CostPerDay;
+        case 3:
+          return ChangeableItemTypes.ItemType;
+        case 4:
+          return ChangeableItemTypes.ShortDescription;
+
+        default:
+          System.out.println("Invalid choice. Please enter a valid option.");
+      }
+    } while (choice < 1 || choice > 4 || choice == 0);
+    return ChangeableItemTypes.Invalid;
+  }
+
+  public void modifyDescriptionPrint() {
+    System.out.println("\n-- Successfully modified description! --");
+  }
+
+  public void modifyCostPrint() {
+    System.out.println("\n-- Successfully modified cost! --");
+  }
+
+  public void modifyItemNamePrint() {
+    System.out.println("\n-- Successfully modified item name! --");
+  }
+
+  public void modifyTypePrint() {
+    System.out.println("\n --Successfully modified item type! --");
+  }
+
+  /**
+   * .
+   */
+  public void listMembersVerbose(Member member) {
+    System.out.println(member.getName().getFirstAndLastName()
+        + ", " + member.getEmail().getEmailAsString());
+    printItemsForMember(member);
+  }
+
+  public void viewMemberInfo(Member member) {
+    System.out.println(member.getId() + ", " + member.getName().getFirstAndLastName()
+        + ", " + member.getEmail().getEmailAsString() + ", " + member.getPhoneNumber().getPhoneNumberAsString()
+        + ", " + member.getCreationDate() + ", " + member.getCredits());
+    printItemsForMember(member);
+    for (Contract contract : member.getContracts()) {
+      if (contract.getBorrower() == member) {
+        System.out.println("\n  -" + contract.getItem().getName().getItemNameAsString() + " is loaned from " + contract.getLender().getName().getFirstAndLastName() + " for " + contract.getDays() + " days.");
+      }
+    }
+  }
+
+  public void printItemsForMember(Member member) {
+    for (Item item : member.getItems()) {
+      if (item.loanOutStatus() == true) {
+        System.out.println("  -" + item.getName().getItemNameAsString() + ", Cost:" + item.getCost() + ", Type:"
+             + item.getType() + ", Status: Loaned out to " +  item.loanedTo().getName().getFirstAndLastName() + ".");
+      } else {
+        System.out.println("  -" + item.getName().getItemNameAsString() + ", Cost:" + item.getCost() + ", Type:"
+             + item.getType() + ", Status: Available for lending.");
+      }
+    }
+  }
+  public void noItemsYouAffordPrint() {
+    System.out.println("No items you can afford.");
+  }
+
+  public void alreadyBorrowingPrint() {
+    System.out.println("You are already borrowing an item.");
+  }
+
+  public Integer startTimeInput() {
+    return(timeInput("In how many days do you want to borrow the item?"));
+  }
+
+  public Integer endTimeInput() {
+    return(timeInput("In how many days do you want to return the item?"));
+  }
+
+  private Integer timeInput(String prompt) {
+    Integer days = null;
+    do {
+      try {
+        days = Integer.parseInt(System.console().readLine(
+          "\n" + prompt + "\n"));
+      } catch (Exception e) {
+        System.out.println("Invalid input: Please enter a whole number");
+      }
+    } while (days == null);
+    return days;
+  }
+  public void startTimeAfterEndTimePrint() {
+    System.out.println("Start time must be before end time.");
+  }
+
+  public void itemBusyPrint(Integer element) {
+    System.out.println(element + " is already booked.");
+  }
+
+
+}
+

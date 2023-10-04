@@ -1,0 +1,140 @@
+package model;
+
+import java.util.ArrayList;
+import model.interfaces.Selectable;
+import model.modeltypes.Credits;
+import model.modeltypes.Email;
+import model.modeltypes.Name;
+import model.modeltypes.PhoneNumber;
+
+/**
+ * .
+ */
+public class Member implements Selectable {
+  private String id;
+  private Name name;
+  private Email email;
+  private PhoneNumber phoneNumber;
+  private Integer creationDate;
+  private Credits credits;
+  private Double itemCreationReward = 100.0;
+  private ArrayList<Item> items = new ArrayList<>();
+  private ArrayList<Contract> contracts = new ArrayList<>();
+
+  /**
+   * .
+   */
+  public Member(String id, Name name, Email email, PhoneNumber phoneNumber, Integer time) {
+    // Must be unique.
+    this.id = id;
+    setName(name);
+    setPhoneNumber(phoneNumber);
+    setEmail(email);
+    this.credits = new Credits();
+    this.creationDate = time;
+  }
+
+  public Iterable<Item> getItem() {
+    return items;
+  }
+
+  public Integer getAmountOfItems() {
+    return items.size();
+  }
+
+  public void modifyName(Name name) {
+    setName(name);
+  }
+
+  public void modifyEmail(Email email) {
+    setEmail(email);
+  }
+
+  public void modifyPhoneNumber(PhoneNumber phoneNumber) {
+    setPhoneNumber(phoneNumber);
+  }
+
+  private void setName(Name name2) {
+    this.name = name2;
+  }
+
+  public String getId() {
+    return id;
+  }
+
+  public PhoneNumber getPhoneNumber() {
+    return phoneNumber;
+  }
+
+  public Integer getCreationDate() {
+    return creationDate;
+  }
+
+  public Name getName() {
+    return name;
+  }
+
+  public String getObjectName() {
+    return name.getFirstAndLastName();
+  }
+
+  public Email getEmail() {
+    return email;
+  }
+
+  public void deleteItem(Item item) {
+    items.remove(item);
+  }
+
+  private void setPhoneNumber(PhoneNumber phoneNumber2) {
+    this.phoneNumber = phoneNumber2;
+  }
+
+  public void addContract(Contract contract) {
+    contracts.add(contract);
+  }
+
+  /**
+   * Adds item to member.
+   */
+  public void addItem(Item newItem) {
+    items.add(newItem);
+    addCredits(itemCreationReward);
+  }
+
+  public void addCredits(Double addCredits) {
+    credits.addCredits(addCredits);
+  }
+
+
+  private void setEmail(Email email2) {
+
+    // Convert email to lowercase.
+    this.email = email2;
+  }
+
+  public Double getCredits() {
+    return credits.getCreditAsDouble();
+  }
+
+  public ArrayList<Item> getItems() {
+    return items;
+  }
+
+  public void deductCredits(Double cost) {
+    credits.deductCredits(cost);
+  }
+
+  public boolean isBorrowing() {
+    for (Contract contract : contracts) {
+      if (contract.getBorrower().equals(this)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public ArrayList<Contract> getContracts() {
+    return contracts;
+  }
+}
