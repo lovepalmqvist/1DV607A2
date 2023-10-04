@@ -33,9 +33,17 @@ public class Item implements Selectable {
     this.type = type;
   }
 
+  public ArrayList<Contract> getContracts() {
+    return contracts;
+  }
+
   public void loanOut(Member member, ArrayList<Integer> datesToBook) {
     bookedDates.addAll(datesToBook);
     this.loanedOut = member;
+  }
+
+  public void endLoan() {
+    this.loanedOut = null;
   }
 
   public Double getCost() {

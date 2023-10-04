@@ -38,7 +38,7 @@ public class Contract implements Observering {
       lender.addCredits(costPerDay);
     }
     if (contractState == endDate) {
-      item.loanOut(null, null); // dosen't seem to work correctly
+      item.endLoan(); // dosen't seem to work correctly
       isActive = false;      
     }
   }

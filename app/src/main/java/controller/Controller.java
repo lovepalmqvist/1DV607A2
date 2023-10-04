@@ -190,11 +190,10 @@ public class Controller {
     ArrayList<Item> affordableItems = new ArrayList<Item>();
 
     for (Item item : items) {
-      if (item.getCost() > selectedBorrower.getCredits()) {
-        // do something?
-      } else {
+      if (item.getCost() < selectedBorrower.getCredits()) {
         affordableItems.add(item);
       }
+
       if (affordableItems.size() == 0) {
         ui.noItemsYouAffordPrint();
         return;
