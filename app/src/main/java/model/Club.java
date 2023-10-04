@@ -86,7 +86,7 @@ public class Club {
   public ArrayList<Item> getAllLoanableItems(Member searcher) {
     ArrayList<Item> itemsToReturn = new ArrayList<Item>();
     for (Member member : members) {
-      for (Item item : member.getItems()) {
+      for (Item item : member.getItem()) {
         if (!item.getOwner().equals(searcher)) {
           itemsToReturn.add(item);
         }

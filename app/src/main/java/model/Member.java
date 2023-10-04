@@ -117,10 +117,6 @@ public class Member implements Selectable {
     return credits.getCreditAsDouble();
   }
 
-  public ArrayList<Item> getItems() {
-    return items;
-  }
-
   public void deductCredits(Double cost) {
     credits.deductCredits(cost);
   }

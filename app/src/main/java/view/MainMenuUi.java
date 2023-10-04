@@ -30,7 +30,7 @@ public class MainMenuUi {
    */
   public void listMembersByName(Member member) {
     System.out.println(member.getName().getFirstAndLastName()
-        + ", " + member.getEmail().getEmailAsString() + ", Items registred: " + member.getItems().size() 
+        + ", " + member.getEmail().getEmailAsString() + ", Items registred: " + member.getAmountOfItems() 
         + ", Credits: " + Double.toString(member.getCredits()));
   }
 
@@ -410,7 +410,7 @@ public class MainMenuUi {
    * .
    */
   public void printItemsForMember(Member member) {
-    for (Item item : member.getItems()) {
+    for (Item item : member.getItem()) {
       if (item.loanOutStatus() == true) {
         System.out.print("  -" + item.getName().getItemNameAsString() + ", Cost:" + item.getCost() + ", Type:"
              + item.getType() + ", Status: Loaned out to " +  item.loanedTo().getName().getFirstAndLastName());
