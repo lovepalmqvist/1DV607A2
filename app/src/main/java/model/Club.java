@@ -1,5 +1,6 @@
 package model;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -76,6 +77,7 @@ public class Club {
     item5Owner.addItem(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, getTime()));
   }
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Iterable<Member> getMembers() {
     return members;
   }

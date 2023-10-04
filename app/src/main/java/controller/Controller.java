@@ -71,6 +71,8 @@ public class Controller {
         case ViewItemInfo:
           viewItemInfo();
           break;
+        case Exit:
+          return;
         default:
           break;
       }
@@ -111,13 +113,10 @@ public class Controller {
   /**
    * Adds a member to the club.
    */
-
-  
   public void addMember() {
     Name name = ui.nameInput();
     Email email = null; 
     PhoneNumber phone = null;
-
 
     while (true) {
       email = ui.emailInput();
@@ -250,7 +249,6 @@ public class Controller {
     
   }
 
-
   private void changeMember() {
     Iterable<Member> members = club.getMembers();
     if (club.getMemberAmount() == 0) {
@@ -292,8 +290,6 @@ public class Controller {
       toChange.modifyPhoneNumber(phone);
       ui.memberChangedPhonePrint();
     } 
-
-    
   }
 
   private void changeItem() {
@@ -330,8 +326,5 @@ public class Controller {
       item.modifyDescription(desc);
       ui.modifyDescriptionPrint();
     } 
-
-    
   }
-
 }

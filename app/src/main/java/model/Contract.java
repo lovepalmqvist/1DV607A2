@@ -1,5 +1,6 @@
 package model;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.ArrayList;
 import model.interfaces.Observering;
 
@@ -34,10 +35,8 @@ public class Contract implements Observering {
    * .
    */
   public void update(int state) {
-    System.out.println("tjooo");
     this.contractState = state;
-
-    if(state == startDate) {
+    if (state == startDate) {
       isActive = true;
     }
 
@@ -59,7 +58,6 @@ public class Contract implements Observering {
     this.costPerDay = costPerDay;
   }
   
-
   private void setStartDate(Integer startDate) {
     this.startDate = startDate;
   }
@@ -80,14 +78,17 @@ public class Contract implements Observering {
     this.lender = lender;
   }
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Member getBorrower() {
     return borrower;
   }
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Item getItem() {
     return item;
   }
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Member getLender() {
     return lender;
   }
