@@ -205,6 +205,12 @@ public class Controller {
 
     Integer startTime = ui.startTimeInput() + club.getTime();
     Integer endTime = ui.endTimeInput() + club.getTime();
+
+    if ((endTime - startTime) * selectItem.getCost() > selectedBorrower.getCredits()) {
+      ui.notEnoughCreditsPrint();
+      return;
+    }
+
     if (startTime >= endTime) {
       ui.startTimeAfterEndTimePrint();
       return;
