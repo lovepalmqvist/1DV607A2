@@ -90,4 +90,8 @@ public class Contract implements Observering {
   public Integer getEndDate() {
     return endDate;
   }
+
+  public boolean isActive() {
+    return isActive;
+  }
 }

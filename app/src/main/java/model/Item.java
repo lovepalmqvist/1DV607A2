@@ -109,8 +109,8 @@ public class Item implements Selectable {
     setCostPerDay(cost);
   }
 
-  public void modifyType(ItemType type2) {
-    this.type = type2;
+  public void modifyType(ItemType type) {
+    this.type = type;
   }
 
   public void modifyDescription(ShortDescription desc) {

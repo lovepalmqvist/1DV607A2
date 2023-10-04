@@ -54,8 +54,8 @@ public class Member implements Selectable {
     setPhoneNumber(phoneNumber);
   }
 
-  private void setName(Name name2) {
-    this.name = name2;
+  private void setName(Name name) {
+    this.name = name;
   }
 
   public String getId() {
@@ -86,8 +86,8 @@ public class Member implements Selectable {
     items.remove(item);
   }
 
-  private void setPhoneNumber(PhoneNumber phoneNumber2) {
-    this.phoneNumber = phoneNumber2;
+  private void setPhoneNumber(PhoneNumber phoneNumber) {
+    this.phoneNumber = phoneNumber;
   }
 
   public void addContract(Contract contract) {
@@ -107,10 +107,10 @@ public class Member implements Selectable {
   }
 
 
-  private void setEmail(Email email2) {
+  private void setEmail(Email email) {
 
     // Convert email to lowercase.
-    this.email = email2;
+    this.email = email;
   }
 
   public Double getCredits() {
@@ -130,7 +130,7 @@ public class Member implements Selectable {
    */
   public boolean isBorrowing() {
     for (Contract contract : contracts) {
-      if (contract.getBorrower().equals(this)) {
+      if (contract.getBorrower().equals(this) && contract.isActive()) {
         return true;
       }
     }
