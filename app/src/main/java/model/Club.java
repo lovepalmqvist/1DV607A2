@@ -149,14 +149,20 @@ public class Club {
    */
   public void startContract(Member lender, Member borrower, Item item, Integer startDate,
       Integer endDate, ArrayList<Integer> datesToBook) {
-    Contract newContract = new Contract(item, borrower, lender, startDate, endDate, datesToBook);
+    boolean active;
+    if (startDate > time.getCurrentDay()) {
+      active = false;
+    } else {
+      active = true;
+    }
+    Contract newContract = new Contract(item, borrower, lender, startDate, endDate, datesToBook, active);
 
     contracts.add(newContract);
     lender.addContract(newContract);
     borrower.addContract(newContract);
     item.addContract(newContract);
-
     time.addConctract(newContract);
+    
   }
 
   public Integer getTime() {

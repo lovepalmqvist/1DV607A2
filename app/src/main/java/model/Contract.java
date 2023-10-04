@@ -14,13 +14,13 @@ public class Contract implements Observering {
   private Integer startDate;
   private Double costPerDay;
   private Integer endDate;
-  private boolean isActive = true;
+  private boolean isActive;
 
   /**
    * .
    */
   public Contract(Item item, Member borrower, Member lender, Integer startDate,
-      Integer endDate, ArrayList<Integer> daysLoanded) {
+      Integer endDate, ArrayList<Integer> daysLoanded, boolean isActive) {
     setLender(lender);
     setBorrower(borrower);
     setItem(item);
@@ -36,6 +36,11 @@ public class Contract implements Observering {
   public void update(int state) {
     System.out.println("tjooo");
     this.contractState = state;
+
+    if(state == startDate) {
+      isActive = true;
+    }
+
     if (isActive == true && this.contractState >= startDate) {
       borrower.deductCredits(costPerDay);
       lender.addCredits(costPerDay);
@@ -46,9 +51,14 @@ public class Contract implements Observering {
     }
   }
 
+  public void setIsActive(boolean trueOrFalse) {
+    isActive = trueOrFalse;
+  }
+
   private void setCostPerDay(Double costPerDay) {
     this.costPerDay = costPerDay;
   }
+  
 
   private void setStartDate(Integer startDate) {
     this.startDate = startDate;

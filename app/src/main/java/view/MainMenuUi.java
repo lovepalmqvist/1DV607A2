@@ -488,4 +488,8 @@ public class MainMenuUi {
   public void itemBusyPrint(Integer element) {
     System.out.println(element + " is already booked.");
   }
+
+  public void notEnoughCreditsPrint() {
+    System.out.println("You cannot affor this item.");
+  }
 }
