@@ -125,6 +125,9 @@ public class Member implements Selectable {
     credits.deductCredits(cost);
   }
 
+  /**
+   * .
+   */
   public boolean isBorrowing() {
     for (Contract contract : contracts) {
       if (contract.getBorrower().equals(this)) {

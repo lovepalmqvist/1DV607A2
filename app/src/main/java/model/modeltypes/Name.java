@@ -31,6 +31,14 @@ public class Name {
     this.firstAndLastName = firstName + " " + lastName;
   }
 
+  public String getFirstName() {
+    return firstName;
+  }
+
+  public String getLastName() {
+    return lastName;
+  }
+
   public String getFirstAndLastName() {
     return firstAndLastName;
   }

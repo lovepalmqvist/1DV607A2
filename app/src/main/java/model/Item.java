@@ -24,7 +24,7 @@ public class Item implements Selectable {
    * .
    */
   public Item(ItemName name, Double costPerDay, ItemType type, ShortDescription shortDesc, 
-      model.Member owner, Integer time) {
+      Member owner, Integer time) {
     setName(name);
     setCostPerDay(costPerDay);
     setShortDesc(shortDesc);
@@ -85,9 +85,6 @@ public class Item implements Selectable {
     this.shortDescription = shortDesc;
   }
 
-
-
-
   public String getShortDesc() {
     return shortDescription.getDescriptionAsString();
   }
@@ -119,5 +116,4 @@ public class Item implements Selectable {
   public Integer getCreationDate() {
     return creationDate;
   }
-
 }

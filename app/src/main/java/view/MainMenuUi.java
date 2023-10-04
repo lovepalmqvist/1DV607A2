@@ -141,10 +141,9 @@ public class MainMenuUi {
     System.out.println("9. Delete Item");
     System.out.println("10. Change item");
     System.out.println("11. Advance day");
-    System.out.print("Enter your choice: ");
 
     try {
-      int choice = Integer.parseInt(System.console().readLine());
+      int choice = Integer.parseInt(System.console().readLine("Enter your choice:\n"));
       switch (choice) {
         case 1:
           return MenuOptions.AddMember;
@@ -187,16 +186,8 @@ public class MainMenuUi {
     System.out.println("2. Change phone number");
     System.out.println("3. Change email");
 
-    int choice = 0;
-    do {
-      try {
-        choice = Integer.parseInt(System.console().readLine("Please enter your option:\n"));
-      } catch (Exception e) {
-        System.out.println("Invalid input:, please enter an integer.");
-      }
-      if (choice < 1 && choice > 3) {
-        System.out.println("Please input an option within the range");
-      }
+    try {
+      int choice = Integer.parseInt(System.console().readLine("Please enter your option:\n"));
       switch (choice) {
         case 1:
           return ChangeableAspects.Name;
@@ -206,8 +197,11 @@ public class MainMenuUi {
           return ChangeableAspects.Email;
         default:
           System.out.println("Invalid choice. Please enter a valid option.");
+          return ChangeableAspects.Invalid;
       }
-    } while (choice < 1 || choice > 3 || choice == 0);
+    } catch (Exception e) {
+      System.out.println(e.getMessage());
+    }
     return ChangeableAspects.Invalid;
   }
 
@@ -340,25 +334,14 @@ public class MainMenuUi {
    */
   public ChangeableItemTypes changeItemAspect() {
 
-    System.out.println("\nPlease enter your option:");
+    System.out.println("\nOptions:");
     System.out.println("1. Change name");
     System.out.println("2. Change Cost");
     System.out.println("3. Change Item type");
     System.out.println("4. Short description");
 
-
-    int choice = 0;
-
-    do {
-      try {
-        choice = Integer.parseInt(System.console().readLine());
-      } catch (Exception e) {
-        System.out.println("Invalid input:, please enter an integer.");
-      }
-      if (choice < 1 && choice > 4) {
-        System.out.println("Please input an option within the range");
-      }
-
+    try {
+      int choice = Integer.parseInt(System.console().readLine("Enter your choice:\n"));
       switch (choice) {
         case 1:
           return ChangeableItemTypes.Name;
@@ -368,11 +351,13 @@ public class MainMenuUi {
           return ChangeableItemTypes.ItemType;
         case 4:
           return ChangeableItemTypes.ShortDescription;
-
         default:
           System.out.println("Invalid choice. Please enter a valid option.");
+          return ChangeableItemTypes.Invalid;
       }
-    } while (choice < 1 || choice > 4 || choice == 0);
+    } catch (Exception e) {
+      System.out.println(e.getMessage());
+    }
     return ChangeableItemTypes.Invalid;
   }
 
