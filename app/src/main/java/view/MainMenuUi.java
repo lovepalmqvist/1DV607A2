@@ -1,5 +1,8 @@
 package view;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import model.Contract;
 import model.Item;
@@ -20,6 +23,7 @@ import model.modeltypes.ShortDescription;
  * The console.
  */
 public class MainMenuUi {
+  BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
   
   interface SimpleConstructor<T> {
     T construct(String str);
@@ -66,7 +70,8 @@ public class MainMenuUi {
     System.out.print("Enter the number of your choice: ");
     do {
       try {
-        Integer choice = Integer.parseInt(System.console().readLine("\nPlease enter what type of item it is\n"));
+        System.out.println("\nPlease enter what type of item it is\n");
+        Integer choice = Integer.parseInt(reader.readLine());
         ItemType selectedType = itemTypes[choice - 1];
         return selectedType;
       } catch (Exception e) {
@@ -81,7 +86,8 @@ public class MainMenuUi {
   public Double costPerDay() {
     do {
       try {
-        Double choice = Double.parseDouble(System.console().readLine("\nEnter the desired cost per day: \n"));
+        System.out.println("\nEnter the desired cost per day: ");
+        Double choice = Double.parseDouble(reader.readLine());
         if (choice < 0) {
           System.out.println("Invalid input: please enter value above 0");
         } else {
@@ -99,9 +105,12 @@ public class MainMenuUi {
   public ShortDescription shortDescription() {
     do {
       try {
-        String choice = System.console().readLine("\nDescribe your item in short terms.\n");
-        ShortDescription shortDesc = new ShortDescription(choice);
-        return shortDesc;
+        System.out.println("\nDescribe your item in short terms.");
+        String choice = reader.readLine();
+        if (choice != null) {
+          ShortDescription shortDesc = new ShortDescription(choice);
+          return shortDesc;
+        }
       } catch (Exception e) {
         System.out.println("Invalid input: " + e.getMessage());
       }
@@ -116,8 +125,11 @@ public class MainMenuUi {
     ItemName itemname = null;
     do {
       try {
-        name = System.console().readLine("\nPlease enter the items name:\n");
-        itemname = new ItemName(name);
+        System.out.println("\nPlease enter the items name:");
+        name = reader.readLine();
+        if (name != null) {
+          itemname = new ItemName(name);
+        }
       } catch (Exception e) {
         System.out.println("Invalid input: " + e.getMessage());
       }
@@ -142,9 +154,11 @@ public class MainMenuUi {
     System.out.println("10. Change item");
     System.out.println("11. Advance day");
     System.out.println("12. View Item Info");
+    System.out.println("13. Exit");
 
     try {
-      int choice = Integer.parseInt(System.console().readLine("Enter your choice:\n"));
+      System.out.println("Enter your choice:");
+      int choice = Integer.parseInt(reader.readLine());
       switch (choice) {
         case 1:
           return MenuOptions.AddMember;
@@ -170,6 +184,8 @@ public class MainMenuUi {
           return MenuOptions.AdvanceDay;
         case 12:
           return MenuOptions.ViewItemInfo;
+        case 13:
+          return MenuOptions.Exit;
         default:
           System.out.println("Invalid choice. Please enter a valid option.");
           return MenuOptions.Invalid;
@@ -190,7 +206,8 @@ public class MainMenuUi {
     System.out.println("3. Change email");
 
     try {
-      int choice = Integer.parseInt(System.console().readLine("Please enter your option:\n"));
+      System.out.println("Please enter your option:");
+      int choice = Integer.parseInt(reader.readLine());
       switch (choice) {
         case 1:
           return ChangeableAspects.Name;
@@ -217,9 +234,13 @@ public class MainMenuUi {
     Name name = null;
     do {
       try {
-        firstName = System.console().readLine("\nPlease enter your first name:\n");
-        lastName = System.console().readLine("\nPlease enter your last name:\n");
-        name = new Name(firstName, lastName);
+        System.out.println("\nPlease enter your first name:");
+        firstName = reader.readLine();
+        System.out.println("\nPlease enter your last name:");
+        lastName = reader.readLine();
+        if (firstName != null && lastName != null) {
+          name = new Name(firstName, lastName);
+        }
       } catch (Exception e) {
         System.out.println("Invalid input: " + e.getMessage());
       }
@@ -236,7 +257,8 @@ public class MainMenuUi {
     T objectToUse = null;
     do {
       try {
-        str = System.console().readLine(prompt);
+        System.out.println(prompt);
+        str = reader.readLine();
         objectToUse = constructor.construct(str);
       } catch (Exception e) {
         System.out.println("Invalid input: " + e.getMessage());
@@ -267,7 +289,7 @@ public class MainMenuUi {
 
     do {
       try {
-        input = Integer.parseInt(System.console().readLine());
+        input = Integer.parseInt(reader.readLine());
       } catch (Exception e) {
         System.out.println("Invalid input:, please enter an integer.");
       }
@@ -344,7 +366,8 @@ public class MainMenuUi {
     System.out.println("4. Short description");
 
     try {
-      int choice = Integer.parseInt(System.console().readLine("Enter your choice:\n"));
+      System.out.println("Enter your choice:");
+      int choice = Integer.parseInt(reader.readLine());
       switch (choice) {
         case 1:
           return ChangeableItemTypes.Name;
@@ -472,8 +495,8 @@ public class MainMenuUi {
     Integer days = null;
     do {
       try {
-        days = Integer.parseInt(System.console().readLine(
-          "\n" + prompt + "\n"));
+        System.out.println("\n" + prompt + "\n");
+        days = Integer.parseInt(reader.readLine());
       } catch (Exception e) {
         System.out.println("Invalid input: Please enter a whole number");
       }

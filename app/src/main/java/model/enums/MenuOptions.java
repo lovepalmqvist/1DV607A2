@@ -17,5 +17,6 @@ public enum MenuOptions {
     StartContract,
     ChangeItem,
     AdvanceDay,
-    ViewItemInfo
+    ViewItemInfo,
+    Exit
 }
