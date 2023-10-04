@@ -1,5 +1,6 @@
 package model;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.ArrayList;
 import model.interfaces.Selectable;
 import model.modeltypes.Credits;
@@ -34,6 +35,7 @@ public class Member implements Selectable {
     this.creationDate = time;
   }
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Iterable<Item> getItem() {
     return items;
   }
@@ -117,10 +119,6 @@ public class Member implements Selectable {
     return credits.getCreditAsDouble();
   }
 
-  public ArrayList<Item> getItems() {
-    return items;
-  }
-
   public void deductCredits(Double cost) {
     credits.deductCredits(cost);
   }
@@ -138,6 +136,6 @@ public class Member implements Selectable {
   }
 
   public ArrayList<Contract> getContracts() {
-    return contracts;
+    return new ArrayList<>(contracts);
   }
 }

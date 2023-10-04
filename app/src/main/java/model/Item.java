@@ -1,5 +1,6 @@
 package model;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.ArrayList;
 import model.enums.ItemType;
 import model.interfaces.Selectable;
@@ -23,6 +24,7 @@ public class Item implements Selectable {
   /**
    * .
    */
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Item(ItemName name, Double costPerDay, ItemType type, ShortDescription shortDesc, 
       Member owner, Integer time) {
     setName(name);
@@ -34,9 +36,10 @@ public class Item implements Selectable {
   }
 
   public ArrayList<Contract> getContracts() {
-    return contracts;
+    return new ArrayList<>(contracts);
   }
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public void loanOut(Member member, ArrayList<Integer> datesToBook) {
     bookedDates.addAll(datesToBook);
     this.loanedOut = member;
@@ -60,6 +63,7 @@ public class Item implements Selectable {
     return true;
   }
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Member loanedTo() {
     return loanedOut;
   }
@@ -77,12 +81,13 @@ public class Item implements Selectable {
     return name.getItemNameAsString();
   }
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Member getOwner() {
     return owner;
   }
 
   public ArrayList<Integer> busyDays() {
-    return bookedDates;
+    return new ArrayList<>(bookedDates);
   }
 
   public void addContract(Contract contract) {

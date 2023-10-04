@@ -80,7 +80,7 @@ public class Controller {
   private void viewItemInfo() {
     ArrayList<Item> items = new ArrayList<>();
     for (Member member : club.getMembers()) {
-      for (Item item : member.getItems()) {
+      for (Item item : member.getItem()) {
         items.add(item);
       }
     }
@@ -307,7 +307,7 @@ public class Controller {
       return;
     }
 
-    Item item = ui.selectItem(toChange.getItems());
+    Item item = ui.selectItem(toChange.getItem());
 
     ChangeableItemTypes aspect = ui.changeItemAspect();
     if (aspect == ChangeableItemTypes.Name) {
