@@ -446,9 +446,10 @@ public class MainMenuUi {
    * .
    */
   public void viewContractInfo(Contract contract) {
-    System.out.println("  -" + contract.getItem().getName().getItemNameAsString() + " is loaned from "
-        + contract.getLender().getName().getFirstAndLastName() + " between day " + contract.getStartDate()
-        + " and " + contract.getEndDate());
+    System.out.println("Contract for " + contract.getItem().getName().getItemNameAsString() + ". Loaned from "
+        + contract.getLender().getName().getFirstAndLastName() + " to "
+        + contract.getBorrower().getName().getFirstAndLastName() + " between day " + contract.getStartDate() + " and "
+        + contract.getEndDate() + " for a cost of " + contract.getCostPerDay() + " per day.");
   }
 
   public void noItemsYouAffordPrint() {

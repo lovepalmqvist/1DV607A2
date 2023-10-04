@@ -16,7 +16,10 @@ public class Contract implements Observering {
   private Integer endDate;
   private boolean isActive = true;
 
-  Contract(Item item, Member borrower, Member lender, Integer startDate,
+  /**
+   * .
+   */
+  public Contract(Item item, Member borrower, Member lender, Integer startDate,
       Integer endDate, ArrayList<Integer> daysLoanded) {
     setLender(lender);
     setBorrower(borrower);
@@ -38,7 +41,7 @@ public class Contract implements Observering {
       lender.addCredits(costPerDay);
     }
     if (contractState == endDate) {
-      item.endLoan(); // dosen't seem to work correctly
+      item.endLoan();
       isActive = false;      
     }
   }
@@ -93,5 +96,9 @@ public class Contract implements Observering {
 
   public boolean isActive() {
     return isActive;
+  }
+
+  public Double getCostPerDay() {
+    return costPerDay;
   }
 }
