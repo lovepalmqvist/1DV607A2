@@ -150,10 +150,6 @@ public class Controller {
     }
   }
 
-  
-
-
-
   private void startContract() {
     Iterable<Member> members = club.getMembers();
     Member selectedBorrower = ui.selectMember(members);
@@ -174,6 +170,7 @@ public class Controller {
 
     for (Item item : items) {
       if (item.getCost() > selectedBorrower.getCredits()) {
+        // do something?
       } else {
         affordableItems.add(item);
       }
@@ -198,10 +195,10 @@ public class Controller {
 
     for (Integer element : daysLoanded) {
       if (selectItem.busyDays().contains(element)) {
-          ui.itemBusyPrint(element);
+        ui.itemBusyPrint(element);
         return;
       }
-  }
+    }
     club.startContract(selectItem.getOwner(), selectedBorrower, selectItem, startTime, endTime, daysLoanded);
   }
 

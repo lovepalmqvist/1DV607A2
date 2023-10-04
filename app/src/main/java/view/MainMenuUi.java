@@ -1,7 +1,6 @@
 package view;
 
 import java.util.Iterator;
-
 import model.Contract;
 import model.Item;
 import model.Member;
@@ -22,7 +21,7 @@ import model.modeltypes.ShortDescription;
  */
 public class MainMenuUi {
   
-  interface simpleConstructor<T> {
+  interface SimpleConstructor<T> {
     T construct(String str);
   }
 
@@ -46,6 +45,7 @@ public class MainMenuUi {
   public void listMembersByEmail(Member member) {
     System.out.println(member.getEmail() + " " + member.getName());
   }
+
   public void listMemberItem(Integer i, Selectable memberItemParent) {
     System.out.println(i + ". " + memberItemParent.getObjectName());
   }
@@ -188,7 +188,6 @@ public class MainMenuUi {
     System.out.println("3. Change email");
 
     int choice = 0;
-
     do {
       try {
         choice = Integer.parseInt(System.console().readLine("Please enter your option:\n"));
@@ -232,12 +231,10 @@ public class MainMenuUi {
     return name;
   }
 
-
-
   /**
    * Gets phone number input.
    */
-  private <T extends SimpleInput> T selectSimple(simpleConstructor<T> constructor, String prompt) {
+  private <T extends SimpleInput> T selectSimple(SimpleConstructor<T> constructor, String prompt) {
     String str;
     T objectToUse = null;
     do {
@@ -259,14 +256,9 @@ public class MainMenuUi {
     return selectSimple(str -> new Email(str), "Enter your email:");
   }
 
-
-
   /**
    * .
    */
-  
-
-
   private <T extends Selectable> T selectType(Iterable<T> items, String prompt) {
     System.out.println(prompt);
     int i = 1;
@@ -409,6 +401,9 @@ public class MainMenuUi {
     printItemsForMember(member);
   }
 
+  /**
+   * .
+   */
   public void viewMemberInfo(Member member) {
     System.out.println(member.getId() + ", " + member.getName().getFirstAndLastName()
         + ", " + member.getEmail().getEmailAsString() + ", " + member.getPhoneNumber().getPhoneNumberAsString()
@@ -416,22 +411,33 @@ public class MainMenuUi {
     printItemsForMember(member);
     for (Contract contract : member.getContracts()) {
       if (contract.getBorrower() == member) {
-        System.out.println("\n  -" + contract.getItem().getName().getItemNameAsString() + " is loaned from " + contract.getLender().getName().getFirstAndLastName() + " for " + contract.getDays() + " days.");
+        System.out.println("\n  -" + contract.getItem().getName().getItemNameAsString() + " is loaned from "
+            + contract.getLender().getName().getFirstAndLastName() + " for " + contract.getDays() + " days.");
       }
     }
   }
 
+  /**
+   * .
+   */
   public void printItemsForMember(Member member) {
     for (Item item : member.getItems()) {
       if (item.loanOutStatus() == true) {
-        System.out.println("  -" + item.getName().getItemNameAsString() + ", Cost:" + item.getCost() + ", Type:"
-             + item.getType() + ", Status: Loaned out to " +  item.loanedTo().getName().getFirstAndLastName() + ".");
+        System.out.print("  -" + item.getName().getItemNameAsString() + ", Cost:" + item.getCost() + ", Type:"
+             + item.getType() + ", Status: Loaned out to " +  item.loanedTo().getName().getFirstAndLastName());
+        for (Contract contract : member.getContracts()) {
+          if (item.getName() == contract.getItem().getName()) {
+            System.out.println(" for time period: " + contract.getStartDate() + " - " + contract.getEndDate());
+          }
+        }
+
       } else {
         System.out.println("  -" + item.getName().getItemNameAsString() + ", Cost:" + item.getCost() + ", Type:"
              + item.getType() + ", Status: Available for lending.");
       }
     }
   }
+
   public void noItemsYouAffordPrint() {
     System.out.println("No items you can afford.");
   }
@@ -441,11 +447,11 @@ public class MainMenuUi {
   }
 
   public Integer startTimeInput() {
-    return(timeInput("In how many days do you want to borrow the item?"));
+    return (timeInput("In how many days do you want to borrow the item?"));
   }
 
   public Integer endTimeInput() {
-    return(timeInput("In how many days do you want to return the item?"));
+    return (timeInput("In how many days do you want to return the item?"));
   }
 
   private Integer timeInput(String prompt) {
@@ -460,6 +466,7 @@ public class MainMenuUi {
     } while (days == null);
     return days;
   }
+
   public void startTimeAfterEndTimePrint() {
     System.out.println("Start time must be before end time.");
   }
@@ -467,7 +474,4 @@ public class MainMenuUi {
   public void itemBusyPrint(Integer element) {
     System.out.println(element + " is already booked.");
   }
-
-
 }
-
