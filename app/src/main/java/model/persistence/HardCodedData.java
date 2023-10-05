@@ -1,31 +1,35 @@
 package model.persistence;
 
 import java.util.ArrayList;
-
+import model.Item;
+import model.Member;
+import model.Time;
 import model.enums.ItemType;
 import model.modeltypes.Email;
 import model.modeltypes.ItemName;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
 import model.modeltypes.ShortDescription;
-import model.Member;
-import model.Time;
-import model.Club;
-import model.Item;
 
+/**
+ * .
+ */
 public class HardCodedData implements Persistence {
-    private ArrayList<Member> members = new ArrayList<Member>();
-    private ArrayList<Item> items = new ArrayList<Item>();
+  private ArrayList<Member> members = new ArrayList<Member>();
+  private ArrayList<Item> items = new ArrayList<Item>();
 
-    public ArrayList<Member> getMembers() {
-        return members;
-    }
+  public ArrayList<Member> getMembers() {
+    return new ArrayList<Member>(members);
+  }
 
-    public ArrayList<Item> getItems() {
-        return items;
-    }
+  public ArrayList<Item> getItems() {
+    return new ArrayList<Item>(items);
+  }
 
-    public void loadData() {
+  /**
+   * .
+   */
+  public void loadData() {
     Time time = new Time();
     // Person 1
     Name person1Name = new Name("Greger", "Adamsson");
@@ -77,6 +81,5 @@ public class HardCodedData implements Persistence {
     ItemType item5Type = ItemType.Game;
     Member item5Owner = members.get(1);
     item5Owner.addItem(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, time.getCurrentDay()));
-
-    }
+  }
 }

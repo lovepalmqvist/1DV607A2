@@ -5,14 +5,10 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
-import model.enums.ItemType;
 import model.modeltypes.Email;
-import model.modeltypes.ItemName;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
-import model.modeltypes.ShortDescription;
 import model.persistence.HardCodedData;
-import model.Item;
 
 /**
  * .

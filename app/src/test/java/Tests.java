@@ -1,13 +1,7 @@
 
 
 import model.Club;
-import model.Contract;
-import model.Item;
-import model.Member;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class Tests {
