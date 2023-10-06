@@ -40,6 +40,18 @@ public class Member implements Selectable {
     return items;
   }
 
+  public String generateFullMemberInfo() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("Member ID: ").append(id).append("\n");
+    sb.append("Name: ").append(name.getFirstAndLastName()).append("\n");
+    sb.append("Email: ").append(email.getEmailAsString()).append("\n");
+    sb.append("Phone: ").append(phoneNumber.getPhoneNumberAsString()).append("\n");
+    sb.append("Credits: ").append(credits.getCreditAsDouble()).append("\n");
+    sb.append("Items for lending: ").append(getItem().spliterator().getExactSizeIfKnown()).append("\n");
+    sb.append("Active contracts: ").append(contracts.size());
+    return sb.toString();
+}
+
   public Integer getAmountOfItems() {
     return items.size();
   }

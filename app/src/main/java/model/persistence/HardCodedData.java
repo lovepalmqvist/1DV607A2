@@ -36,6 +36,7 @@ public class HardCodedData implements Persistence {
     Email person1Email = new Email("Greger@Adamsson.se");
     PhoneNumber person1Number = new PhoneNumber("+11111111");
     members.add(new Member("a", person1Name, person1Email, person1Number, time.getCurrentDay()));
+    members.get(0).addCredits(500.0);
     // Person 2
     Name person2Name = new Name("Peter", "Bertsson");
     Email person2Email = new Email("Peter@Bertsson.se");
@@ -52,17 +53,17 @@ public class HardCodedData implements Persistence {
     PhoneNumber person4Number = new PhoneNumber("+444444444");
     members.add(new Member("d", person4Name, person4Email, person4Number, time.getCurrentDay()));
     // Item 1
-    ItemName item1Name = new ItemName("Hammer");
-    ShortDescription item1Desc = new ShortDescription("A hammer is used for hammering nails into wood");
+    ItemName item1Name = new ItemName("Item1");
+    ShortDescription item1Desc = new ShortDescription("This is the short description for Item 1");
     ItemType item1Type = ItemType.Tool;
     Member item1Owner = members.get(0);
-    item1Owner.addItem(new Item(item1Name, 10.0, item1Type, item1Desc, item1Owner, time.getCurrentDay()));
+    item1Owner.addItem(new Item(item1Name, 50.0, item1Type, item1Desc, item1Owner, time.getCurrentDay()));
     // Item 2
-    ItemName item2Name = new ItemName("Diamond Sword");
-    ShortDescription item2Desc = new ShortDescription("Perfect weapon to kill zombies with");
+    ItemName item2Name = new ItemName("Item2");
+    ShortDescription item2Desc = new ShortDescription("This is the short description for Item 2");
     ItemType item2Type = ItemType.Tool;
-    Member item2Owner = members.get(1);
-    item2Owner.addItem(new Item(item2Name, 50.0, item2Type, item2Desc, item2Owner, time.getCurrentDay()));
+    Member item2Owner = members.get(0);
+    item2Owner.addItem(new Item(item2Name, 10.0, item2Type, item2Desc, item2Owner, time.getCurrentDay()));
     // Item 3
     ItemName item3Name = new ItemName("Small car");
     ShortDescription item3Desc = new ShortDescription("A very small car, perfect for driving on sidewalks");
