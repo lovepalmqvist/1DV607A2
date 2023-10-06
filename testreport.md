@@ -3,11 +3,11 @@ Version #? (git commit hash/link)
 
 Date: 2023.10.06
 
-Environment: Windows, Java version 18. Performed by: Love, Simon and Viktor
+Environment: Windows, Java version 20. Performed by: Love, Simon and Viktor
 
 | Case  | Result | Note           |
 |-------|--------|----------------|
-|  5.1  | not ok |   Not yet implemended fully             | 
+|  5.1  | not ok |   need to fix print in full member info for scheduled loans             | 
 |  1.1  |   ok   |                | 
 |  1.2  |   ok   |                | 
 |  1.3  |   ok   |                | 
