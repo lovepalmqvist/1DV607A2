@@ -1,6 +1,7 @@
 # Stuff Lending Test Report
-Document the results of your final system test below. You find instructions on the course homepage.
-
+Version #? (git commit hash/link)
+Date: 2023.10.06
+Environment: Windows, Java version 18. Performed by: Love, Simon and Viktor
 
 | Case  | Result | Note           |
 |-------|--------|----------------|
@@ -10,7 +11,7 @@ Document the results of your final system test below. You find instructions on t
 |  1.3  |   ok   |                | 
 |  2.1  |   ok   |                | 
 |  2.2  |   ok   |                | 
-|  2.3  | not ok |     Still appears under the burrower and contract is not cancelled. Also no error handling in change item if member chosen has no items.          | 
+|  2.3  | not ok |     Still appears under the burrower and contract is not cancelled          | 
 |  3.1  |   ok   |                | 
 |  3.2  |   ok   |                | 
 |  3.3  |   ok   |                | 
