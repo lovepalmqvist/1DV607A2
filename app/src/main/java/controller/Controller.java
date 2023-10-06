@@ -306,7 +306,15 @@ public class Controller {
       return;
     }
 
-    Item item = ui.selectItem(toChange.getItem());
+    Iterable<Item> items = toChange.getItem();
+    if (toChange.getAmountOfItems() == 0) {
+      ui.noItemsPrint();
+      return;
+    }
+    Item item = ui.selectItem(items);
+    if (item == null) {
+      return;
+    }
 
     ChangeableItemTypes aspect = ui.changeItemAspect();
     if (aspect == ChangeableItemTypes.Name) {

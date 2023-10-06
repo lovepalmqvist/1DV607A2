@@ -40,6 +40,9 @@ public class Member implements Selectable {
     return items;
   }
 
+  /**
+   * .
+   */
   public String generateFullMemberInfo() {
     StringBuilder sb = new StringBuilder();
     sb.append("Member ID: ").append(id).append("\n");
@@ -50,7 +53,7 @@ public class Member implements Selectable {
     sb.append("Items for lending: ").append(getItem().spliterator().getExactSizeIfKnown()).append("\n");
     sb.append("Active contracts: ").append(contracts.size());
     return sb.toString();
-}
+  }
 
   public Integer getAmountOfItems() {
     return items.size();
