@@ -2,11 +2,14 @@ package model;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.ArrayList;
+import model.enums.ItemType;
 import model.interfaces.Selectable;
 import model.modeltypes.Credits;
 import model.modeltypes.Email;
+import model.modeltypes.ItemName;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
+import model.modeltypes.ShortDescription;
 
 /**
  * .
@@ -99,6 +102,9 @@ public class Member implements Selectable {
     return email;
   }
 
+  /**
+   * .
+   */
   public void deleteItem(Item item) {
     item.getContracts().forEach(contract -> contract.endContract());
     items.remove(item);
@@ -154,5 +160,11 @@ public class Member implements Selectable {
 
   public ArrayList<Contract> getContracts() {
     return new ArrayList<>(contracts);
+  }
+
+  public void createItem(ItemName name, Double costPerDay, ItemType type, ShortDescription shortDesc, 
+      Member owner, Integer time) {
+    Item item = new Item(name, costPerDay, type, shortDesc, owner, time);
+    addItem(item);
   }
 }

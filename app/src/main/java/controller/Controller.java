@@ -163,8 +163,7 @@ public class Controller {
     Double costPerDay = ui.costPerDay();
     ShortDescription shortDesc = ui.shortDescription();
     
-    Item item = new Item(name, costPerDay, type, shortDesc, toAddFor, club.getTime());
-    toAddFor.addItem(item);
+    toAddFor.createItem(name, costPerDay, type, shortDesc, toAddFor, club.getTime());
   }
 
   private void listAllMembersVerbose() {
