@@ -416,13 +416,13 @@ public class MainMenuUi {
    * Fix so that it differs in print if member has item loaned currently or scheduled
    * (right now it dosent print scheduled ones. Only prints when active).
    */
-  public void viewMemberInfo(Member member) {
+  public void viewMemberInfo(Member member, int day) {
     System.out.println(member.getId() + ", " + member.getName().getFirstAndLastName()
         + ", " + member.getEmail().getEmailAsString() + ", " + member.getPhoneNumber().getPhoneNumberAsString()
         + ", " + member.getCreationDate() + ", " + member.getCredits());
     printItemsForMember(member);
     for (Contract contract : member.getContracts()) {
-      if (contract.getBorrower() == member && contract.isActive() == true) {
+      if (contract.getBorrower() == member && contract.getStartDate() >= day && !contract.cancelledState()) {
         System.out.println("\n  -" + contract.getItem().getName().getItemNameAsString() + " is loaned from "
             + contract.getLender().getName().getFirstAndLastName() + " between day " + contract.getStartDate()
             + " and " + contract.getEndDate());

@@ -110,7 +110,7 @@ public class Controller {
     if (toView == null) {
       return;
     }
-    ui.viewMemberInfo(toView);
+    ui.viewMemberInfo(toView, club.getTime());
   }
 
   /**

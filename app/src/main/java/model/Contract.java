@@ -16,6 +16,7 @@ public class Contract implements Observering {
   private Double costPerDay;
   private Integer endDate;
   private boolean isActive;
+  private boolean cancelled = false;
 
   /**
    * Contract constructor.
@@ -31,6 +32,8 @@ public class Contract implements Observering {
     item.loanOut(borrower, daysLoanded);
     if (startDate == time.getCurrentDay()) {
       this.isActive = true;
+    } else {
+      this.isActive = false;
     }
   }
 
@@ -38,6 +41,9 @@ public class Contract implements Observering {
    * Update method for observer.
    */
   public void update(int state) {
+    if (cancelled == true) {
+      return;
+    }
     if (borrower == null || lender == null || item == null) {
       return;
     }
@@ -45,8 +51,6 @@ public class Contract implements Observering {
     if (contractState == startDate) {
       isActive = true;
     }
-
-    System.out.println(isActive);
 
     if (isActive == true && this.contractState >= startDate) {
       borrower.deductCredits(costPerDay);
@@ -113,6 +117,10 @@ public class Contract implements Observering {
     return endDate;
   }
 
+  public boolean cancelledState(){
+    return cancelled;
+  }
+
   public boolean isActive() {
     return isActive;
   }
@@ -123,5 +131,6 @@ public class Contract implements Observering {
 
   public void endContract() {
     isActive = false;
+    cancelled = true;
   }
 }
