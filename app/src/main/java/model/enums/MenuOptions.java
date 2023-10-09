@@ -2,7 +2,7 @@ package model.enums;
 
 
 /**
- * Options for the main menu.
+ * The Main Menu enums.
  */
 public enum MenuOptions {
     AddMember,

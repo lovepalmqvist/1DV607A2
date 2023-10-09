@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import model.interfaces.Observering;
 
 /**
- * .
+ * Contract class, implements Observering.
  */
 public class Contract implements Observering {
   private int contractState;
@@ -18,7 +18,7 @@ public class Contract implements Observering {
   private boolean isActive;
 
   /**
-   * .
+   * Contract constructor.
    */
   public Contract(Item item, Member borrower, Member lender, Integer startDate,
       Integer endDate, ArrayList<Integer> daysLoanded, boolean isActive, Time time) {
@@ -35,7 +35,7 @@ public class Contract implements Observering {
   }
 
   /**
-   * .
+   * Update method for observer.
    */
   public void update(int state) {
     if (borrower == null || lender == null || item == null) {

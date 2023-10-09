@@ -1,7 +1,7 @@
 package model.modeltypes;
 
 /**
- * Class for the items names.
+ * ItemName class.
  */
 public class ItemName {
   private String itemName;

@@ -22,7 +22,7 @@ public class Item implements Selectable {
   private Member loanedOut = null;
 
   /**
-   * .
+   * Item constructor.
    */
   @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Item(ItemName name, Double costPerDay, ItemType type, ShortDescription shortDesc, 
@@ -54,7 +54,7 @@ public class Item implements Selectable {
   }
 
   /**
-   * .
+   * Checks loaned out status, available/unavailable.
    */
   public boolean loanOutStatus() {
     if (loanedOut == null) {

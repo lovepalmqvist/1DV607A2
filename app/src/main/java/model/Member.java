@@ -12,7 +12,7 @@ import model.modeltypes.PhoneNumber;
 import model.modeltypes.ShortDescription;
 
 /**
- * .
+ * Member class, implements Selectable interface.
  */
 public class Member implements Selectable {
   private String id;
@@ -26,7 +26,7 @@ public class Member implements Selectable {
   private ArrayList<Contract> contracts = new ArrayList<>();
 
   /**
-   * .
+   * Member constructor.
    */
   public Member(String id, Name name, Email email, PhoneNumber phoneNumber, Integer time) {
     // Must be unique.
@@ -44,7 +44,7 @@ public class Member implements Selectable {
   }
 
   /**
-   * .
+   * Generate full member info.
    */
   public String generateFullMemberInfo() {
     StringBuilder sb = new StringBuilder();
@@ -103,7 +103,7 @@ public class Member implements Selectable {
   }
 
   /**
-   * .
+   * Deletes an item, also ends the contract if its in one.
    */
   public void deleteItem(Item item) {
     item.getContracts().forEach(contract -> contract.endContract());
@@ -133,8 +133,6 @@ public class Member implements Selectable {
 
 
   private void setEmail(Email email) {
-
-    // Convert email to lowercase.
     this.email = email;
   }
 
@@ -147,7 +145,7 @@ public class Member implements Selectable {
   }
 
   /**
-   * .
+   * Checks if borrowing.
    */
   public boolean isBorrowing() {
     for (Contract contract : contracts) {

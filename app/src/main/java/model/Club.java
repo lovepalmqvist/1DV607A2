@@ -11,7 +11,7 @@ import model.modeltypes.PhoneNumber;
 import model.persistence.HardCodedData;
 
 /**
- * .
+ * Club class.
  */
 public class Club {
   private ArrayList<Member> members = new ArrayList<Member>();
@@ -20,7 +20,7 @@ public class Club {
   private Set<String> usedIds = new HashSet<>();
 
   /**
-   * .
+   * Club constructor.
    */
   public Club() {
     HardCodedData data = new HardCodedData();
@@ -34,7 +34,7 @@ public class Club {
   }
 
   /**
-   * .
+   * Get all loanable items for a specific member.
    */
   public ArrayList<Item> getAllLoanableItems(Member searcher) {
     ArrayList<Item> itemsToReturn = new ArrayList<Item>();
@@ -58,20 +58,18 @@ public class Club {
   }
 
   /**
-   * .
+   * Add member.
    */
   
   public void addMember(Name name, Email email, PhoneNumber phoneNumber) {
     if (!isUniqueEmail(email)) {
       throw new IllegalArgumentException("Email must be unique.");
     }
-    // add isUnique.
-
     members.add(new Member(generateUniqueId(), name, email, phoneNumber, getTime()));
   }
 
   /**
-   * .
+   * Checks is the Email is usnique.
    */
   public boolean isUniqueEmail(Email email) {            
     for (Member member : members) {
@@ -98,7 +96,7 @@ public class Club {
   }
 
   /**
-   * .
+   * Start contract method.
    */
   public void startContract(Member lender, Member borrower, Item item, Integer startDate,
       Integer endDate, ArrayList<Integer> datesToBook) {

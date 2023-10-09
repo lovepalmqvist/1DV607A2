@@ -3,7 +3,7 @@ package model.modeltypes;
 import model.interfaces.SimpleInput;
 
 /**
- * Phone number class.
+ * PhoneNumber class.
  */
 public class PhoneNumber implements SimpleInput {
   private String phoneNumber;

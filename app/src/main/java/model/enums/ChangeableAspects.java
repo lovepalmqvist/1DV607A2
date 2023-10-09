@@ -1,7 +1,7 @@
 package model.enums;
 
 /**
- * The changeable aspects available.
+ * The changeable aspects enums.
  */
 public enum ChangeableAspects {
     Name,

@@ -1,7 +1,7 @@
 package model.enums;
 
 /**
- * Has the item types.
+ * The ItemType enums.
  */
 public enum ItemType {
     Tool,

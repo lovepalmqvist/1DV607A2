@@ -8,12 +8,12 @@ import model.Club;
 import view.MainMenuUi;
 
 /**
- * .
+ * App class.
  */
 public class App {
 
   /**
-   * .
+   * Main method.
    */
   public static void main(String[] args) {
     MainMenuUi ui = new MainMenuUi();

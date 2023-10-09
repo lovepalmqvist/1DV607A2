@@ -1,7 +1,7 @@
 package model.modeltypes;
 
 /**
- * .
+ * Credits class.
  */
 public class Credits {
   private Double credits;
@@ -21,12 +21,19 @@ public class Credits {
     return credits;
   }
 
+  /**
+   * add Credits.
+   */
   public void addCredits(Double credits) {
-      System.out.println("Hasdsadas");
+    System.out.println("Hasdsadas");
     this.credits += credits;
     validateCredits(this.credits);
   }
 
+
+  /**
+   * deduct Credits.
+   */
   public void deductCredits(Double credits) {
     System.out.println("Hej");
     this.credits -= credits;

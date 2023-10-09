@@ -5,11 +5,15 @@ import model.interfaces.Observering;
 import model.interfaces.ObserversSubject;
 
 /**
- * .
+ * Time class, implements ObserversSubject interface.
  */
 public class Time implements ObserversSubject {
   private int currentDay;
   private ArrayList<Observering> observers;
+
+  /**
+   * Time constructor.
+   */
 
   public Time() {
     this.observers = new ArrayList<>();

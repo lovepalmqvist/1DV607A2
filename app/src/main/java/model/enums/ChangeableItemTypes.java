@@ -1,7 +1,7 @@
 package model.enums;
 
 /**
- * .
+ * The ChangeableItemTypes enums.
  */
 public enum ChangeableItemTypes {
     Name,

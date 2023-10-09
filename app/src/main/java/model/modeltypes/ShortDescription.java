@@ -1,7 +1,7 @@
 package model.modeltypes;
 
 /**
- * Class for short description.
+ *  ShortDescription class.
  */
 public class ShortDescription {
   private String description;

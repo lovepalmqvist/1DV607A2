@@ -12,7 +12,7 @@ import model.modeltypes.PhoneNumber;
 import model.modeltypes.ShortDescription;
 
 /**
- * .
+ * HardCodedData class. 
  */
 public class HardCodedData implements Persistence {
   private ArrayList<Member> members = new ArrayList<Member>();
@@ -27,7 +27,7 @@ public class HardCodedData implements Persistence {
   }
 
   /**
-   * .
+   * load all HardCoded data method.
    */
   public void loadData() {
     Time time = new Time();
