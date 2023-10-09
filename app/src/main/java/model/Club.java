@@ -28,7 +28,7 @@ public class Club {
     members = data.getMembers();
   }
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want to access all the members in the club.")
   public Iterable<Member> getMembers() {
     return members;
   }

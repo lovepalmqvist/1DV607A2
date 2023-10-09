@@ -1,5 +1,6 @@
 package controller;
 
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.ArrayList;
 import model.Club;
 import model.Item;
@@ -13,7 +14,6 @@ import model.modeltypes.ItemName;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
 import model.modeltypes.ShortDescription;
-//import model.persistence.HardCodedData;
 import view.MainMenuUi;
 
  
@@ -23,8 +23,8 @@ import view.MainMenuUi;
 public class Controller {
   MainMenuUi ui;
   Club club;
-  //HardCodedData data;
 
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Controller(MainMenuUi ui, Club club) {
     this.ui = ui;
     this.club = club;

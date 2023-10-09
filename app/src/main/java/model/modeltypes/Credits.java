@@ -25,7 +25,6 @@ public class Credits {
    * add Credits.
    */
   public void addCredits(Double credits) {
-    System.out.println("Hasdsadas");
     this.credits += credits;
     validateCredits(this.credits);
   }
@@ -35,7 +34,6 @@ public class Credits {
    * deduct Credits.
    */
   public void deductCredits(Double credits) {
-    System.out.println("Hej");
     this.credits -= credits;
     validateCredits(this.credits);
   }

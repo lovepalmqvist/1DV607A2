@@ -90,17 +90,17 @@ public class Contract implements Observering {
     this.lender = lender;
   }
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want to access who is the borrower.")
   public Member getBorrower() {
     return borrower;
   }
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want to know which item is being loaned.")
   public Item getItem() {
     return item;
   }
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want to access who is the lender.")
   public Member getLender() {
     return lender;
   }
@@ -117,7 +117,7 @@ public class Contract implements Observering {
     return endDate;
   }
 
-  public boolean cancelledState(){
+  public boolean cancelledState() {
     return cancelled;
   }
 

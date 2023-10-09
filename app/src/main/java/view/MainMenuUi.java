@@ -291,12 +291,12 @@ public class MainMenuUi {
       try {
         input = Integer.parseInt(reader.readLine());
       } catch (Exception e) {
-        System.out.println("Invalid input:, please enter an integer.");
+        System.out.println("Invalid input, please enter an integer.");
       }
-      if (input < 1 && input > i) {
+      if (input < 1 || input > i - 1) {
         System.out.println("Please input an option within the range");
       }
-    } while (input < 1 && input > i);
+    } while (input < 1 || input > i - 1);
 
     Iterator<T> iterator = items.iterator();
     input = input - 1;
