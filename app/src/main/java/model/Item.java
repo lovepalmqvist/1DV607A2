@@ -24,7 +24,7 @@ public class Item implements Selectable {
   /**
    * Item constructor.
    */
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We need to have the connection to the members.")
   public Item(ItemName name, Double costPerDay, ItemType type, ShortDescription shortDesc, 
       Member owner, Integer time) {
     setName(name);
@@ -39,7 +39,7 @@ public class Item implements Selectable {
     return new ArrayList<>(contracts);
   }
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We need to be able to set the loaner.")
   public void loanOut(Member member, ArrayList<Integer> datesToBook) {
     bookedDates.addAll(datesToBook);
     this.loanedOut = member;
@@ -63,7 +63,7 @@ public class Item implements Selectable {
     return true;
   }
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We need to manipulate the loaner.")
   public Member loanedTo() {
     return loanedOut;
   }
@@ -81,7 +81,7 @@ public class Item implements Selectable {
     return name.getItemNameAsString();
   }
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We need to manipulate the owner.")
   public Member getOwner() {
     return owner;
   }

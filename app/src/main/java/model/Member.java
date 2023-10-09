@@ -38,7 +38,7 @@ public class Member implements Selectable {
     this.creationDate = time;
   }
 
-  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
+  @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We need to access this freely.")
   public Iterable<Item> getItem() {
     return items;
   }
