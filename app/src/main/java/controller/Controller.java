@@ -28,7 +28,6 @@ public class Controller {
   public Controller(MainMenuUi ui, Club club) {
     this.ui = ui;
     this.club = club;
-    //HardCodedData data = new HardCodedData();
   }
 
   /**
@@ -36,6 +35,7 @@ public class Controller {
    */
   public void memberMenu() {
     while (true) {
+      ui.printCurrentDay(club.getTime());
       MenuOptions option = ui.showMemberMenu();
       switch (option) {
         case AddMember:

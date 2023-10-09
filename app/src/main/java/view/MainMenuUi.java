@@ -141,7 +141,7 @@ public class MainMenuUi {
    * Shows the main menu.
    */
   public MenuOptions showMemberMenu() {
-    System.out.println("\nOptions:");
+    System.out.println("Options:");
     System.out.println("1. Add Member");
     System.out.println("2. Delete Member");
     System.out.println("3. View Member Info");
@@ -515,5 +515,9 @@ public class MainMenuUi {
 
   public void notEnoughCreditsPrint() {
     System.out.println("You cannot affor this item.");
+  }
+
+  public void printCurrentDay(Integer time) {
+    System.out.println("\nCurrent day: " + time);
   }
 }
