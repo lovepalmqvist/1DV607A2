@@ -1,3 +1,5 @@
+Love Palmqvist lp222we, Viktor Eriksson ve222gz, Simon Nyberg sn223rx
+
 The code should be able to run as normal with gradle, but we only had some points of interest we thought could be good to mention. We have built and tested gradle run plain and it works.
 
 The first one is that we did struggle a bit with git, so we did a quite manual merge from the Viktor branch into the main branch.
