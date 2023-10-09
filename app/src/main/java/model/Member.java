@@ -100,7 +100,9 @@ public class Member implements Selectable {
   }
 
   public void deleteItem(Item item) {
+    item.getContracts().forEach(contract -> contract.endContract());
     items.remove(item);
+    
   }
 
   private void setPhoneNumber(PhoneNumber phoneNumber) {

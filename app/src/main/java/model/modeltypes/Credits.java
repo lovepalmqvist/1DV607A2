@@ -22,11 +22,13 @@ public class Credits {
   }
 
   public void addCredits(Double credits) {
+      System.out.println("Hasdsadas");
     this.credits += credits;
     validateCredits(this.credits);
   }
 
   public void deductCredits(Double credits) {
+    System.out.println("Hej");
     this.credits -= credits;
     validateCredits(this.credits);
   }

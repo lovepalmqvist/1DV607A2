@@ -108,7 +108,7 @@ public class Club {
     } else {
       active = true;
     }
-    Contract newContract = new Contract(item, borrower, lender, startDate, endDate, datesToBook, active);
+    Contract newContract = new Contract(item, borrower, lender, startDate, endDate, datesToBook, active, time);
 
     contracts.add(newContract);
     lender.addContract(newContract);
