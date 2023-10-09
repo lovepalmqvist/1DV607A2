@@ -23,21 +23,15 @@ public class Club {
    * .
    */
   public Club() {
-    // members = new ArrayList<>(members);
     HardCodedData data = new HardCodedData();
     data.loadData();
     members = data.getMembers();
-    System.out.println(members);
-    // items = data.getItems();
-
   }
 
   @SuppressFBWarnings(value = "EI_EXPOSE_REP", justification = "We want this.")
   public Iterable<Member> getMembers() {
     return members;
   }
-
-  
 
   /**
    * .
