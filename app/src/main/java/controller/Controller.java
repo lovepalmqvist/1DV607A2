@@ -13,6 +13,7 @@ import model.modeltypes.ItemName;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
 import model.modeltypes.ShortDescription;
+//import model.persistence.HardCodedData;
 import view.MainMenuUi;
 
  
@@ -22,10 +23,12 @@ import view.MainMenuUi;
 public class Controller {
   MainMenuUi ui;
   Club club;
+  //HardCodedData data;
 
   public Controller(MainMenuUi ui, Club club) {
     this.ui = ui;
     this.club = club;
+    //HardCodedData data = new HardCodedData();
   }
 
   /**
@@ -303,7 +306,15 @@ public class Controller {
       return;
     }
 
-    Item item = ui.selectItem(toChange.getItem());
+    Iterable<Item> items = toChange.getItem();
+    if (toChange.getAmountOfItems() == 0) {
+      ui.noItemsPrint();
+      return;
+    }
+    Item item = ui.selectItem(items);
+    if (item == null) {
+      return;
+    }
 
     ChangeableItemTypes aspect = ui.changeItemAspect();
     if (aspect == ChangeableItemTypes.Name) {

@@ -66,6 +66,9 @@ dependencies {
 
     // https://mvnrepository.com/artifact/com.google.code.findbugs/annotations
     implementation 'com.google.code.findbugs:annotations:3.0.1'
+    // https://mvnrepository.com/artifact/com.google.code.findbugs/jsr305
+    implementation 'com.google.code.findbugs:jsr305:3.0.2'
+
 }
 
 application {
