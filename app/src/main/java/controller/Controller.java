@@ -175,30 +175,25 @@ public class Controller {
   private void startContract() {
     Iterable<Member> members = club.getMembers();
     Member selectedBorrower = ui.selectMember(members);
-    boolean currentlyBorrowing = selectedBorrower.isBorrowing();
     ArrayList<Item> affordableItems = club.getAffordableItems(selectedBorrower);
-    ArrayList<Item> items = club.getAffordableItems(selectedBorrower);
 
 
-    if (items.size() == 0) {
+    if (club.getAllLoanableItems(selectedBorrower).size() == 0) {
       ui.noItemsPrint();
       return;
     }
 
-    if (currentlyBorrowing) {
+    if (selectedBorrower.isBorrowing()) {
       ui.alreadyBorrowingPrint();
       return;
     }
 
-    
     if (affordableItems.size() == 0) {
       ui.noItemsYouAffordPrint();
       return;
     }
     
     Item selectItem = ui.selectItem(affordableItems);
-
-    ArrayList<Integer> daysLoanded = new ArrayList<Integer>();
 
     Integer startTime = ui.startTimeInput() + club.getTime();
     Integer endTime = ui.endTimeInput() + club.getTime();
@@ -212,17 +207,14 @@ public class Controller {
       ui.startTimeAfterEndTimePrint();
       return;
     }
-    for (int i = startTime; i <= endTime; i++) {
-      daysLoanded.add(i);
-    }
 
-    for (Integer element : daysLoanded) {
+    for (Integer element : club.datesToBook(startTime, endTime)) {
       if (selectItem.busyDays().contains(element)) {
         ui.itemBusyPrint(element);
         return;
       }
     }
-    club.startContract(selectItem.getOwner(), selectedBorrower, selectItem, startTime, endTime, daysLoanded);
+    club.startContract(selectItem.getOwner(), selectedBorrower, selectItem, startTime, endTime);
   }
 
   private void deleteMember() {

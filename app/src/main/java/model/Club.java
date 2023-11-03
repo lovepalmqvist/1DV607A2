@@ -100,16 +100,29 @@ public class Club {
   }
 
   /**
+   * Get all dates which item is to be booked.
+   */
+  public ArrayList<Integer> datesToBook(Integer start, Integer end) {
+    ArrayList<Integer> datesToBook = new ArrayList<Integer>();
+    for (int i = start; i <= end; i++) {
+      datesToBook.add(i);
+    }
+    return datesToBook;
+  }
+
+  /**
    * Start contract method.
    */
-  public void startContract(Member lender, Member borrower, Item item, Integer startDate,
-      Integer endDate, ArrayList<Integer> datesToBook) {
+  public void startContract(Member lender, Member borrower, Item item, Integer startDate, Integer endDate) {
     boolean active;
+    ArrayList<Integer> datesToBook = datesToBook(startDate, endDate);
+
     if (startDate > time.getCurrentDay()) {
       active = false;
     } else {
       active = true;
     }
+
     Contract newContract = new Contract(item, borrower, lender, startDate, endDate, datesToBook, active, time);
 
     contracts.add(newContract);
@@ -117,13 +130,11 @@ public class Club {
     borrower.addContract(newContract);
     item.addContract(newContract);
     time.addConctract(newContract);
-    
   }
 
   public Integer getTime() {
     return time.getCurrentDay();
   }
-  
 
   protected String generateUniqueId() {
     String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
