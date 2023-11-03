@@ -2,7 +2,7 @@ package model.modeltypes;
 
 
 /**
- * Name class that holds the first and last name of a member.
+ * Name Class.
  */
 public class Name {
   String firstName;

@@ -176,7 +176,9 @@ public class Controller {
     Iterable<Member> members = club.getMembers();
     Member selectedBorrower = ui.selectMember(members);
     boolean currentlyBorrowing = selectedBorrower.isBorrowing();
-    ArrayList<Item> items = club.getAllLoanableItems(selectedBorrower);
+    ArrayList<Item> affordableItems = club.getAffordableItems(selectedBorrower);
+    ArrayList<Item> items = club.getAffordableItems(selectedBorrower);
+
 
     if (items.size() == 0) {
       ui.noItemsPrint();
@@ -188,18 +190,12 @@ public class Controller {
       return;
     }
 
-    ArrayList<Item> affordableItems = new ArrayList<Item>();
-
-    for (Item item : items) {
-      if (item.getCost() < selectedBorrower.getCredits()) {
-        affordableItems.add(item);
-      }
-
-      if (affordableItems.size() == 0) {
-        ui.noItemsYouAffordPrint();
-        return;
-      }
+    
+    if (affordableItems.size() == 0) {
+      ui.noItemsYouAffordPrint();
+      return;
     }
+    
     Item selectItem = ui.selectItem(affordableItems);
 
     ArrayList<Integer> daysLoanded = new ArrayList<Integer>();

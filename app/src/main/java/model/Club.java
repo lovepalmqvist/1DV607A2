@@ -19,6 +19,7 @@ public class Club {
   private ArrayList<Contract> contracts = new ArrayList<Contract>();
   private Set<String> usedIds = new HashSet<>();
 
+
   /**
    * Club constructor.
    */
@@ -64,6 +65,9 @@ public class Club {
   public void addMember(Name name, Email email, PhoneNumber phoneNumber) {
     if (!isUniqueEmail(email)) {
       throw new IllegalArgumentException("Email must be unique.");
+    }
+    if (!isUniquePhone(phoneNumber)) {
+      throw new IllegalArgumentException("Phone number must be unique.");
     }
     members.add(new Member(generateUniqueId(), name, email, phoneNumber, getTime()));
   }
@@ -139,5 +143,20 @@ public class Club {
 
   public void advanceDay() {
     time.advanceDay();
+  }
+
+  /**
+   * Get affordable items for slected borrower.
+   */
+  public ArrayList<Item> getAffordableItems(Member selectedBorrower) {
+    ArrayList<Item> items = getAllLoanableItems(selectedBorrower);
+    ArrayList<Item> affordableItems = new ArrayList<Item>();
+
+    for (Item item : items) {
+      if (item.getCost() < selectedBorrower.getCredits()) {
+        affordableItems.add(item);
+      }      
+    }
+    return affordableItems;
   }
 }
