@@ -10,6 +10,8 @@ import model.modeltypes.ItemName;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
 import model.modeltypes.ShortDescription;
+import model.strategies.CostSearchStrategy;
+import model.strategies.NameSearchStrategy;
 
 /**
  * HardCodedData class. 
@@ -82,5 +84,27 @@ public class HardCodedData implements Persistence {
     ItemType item5Type = ItemType.Game;
     Member item5Owner = members.get(1);
     item5Owner.addItem(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, time.getCurrentDay()));
+
+
+
+    ArrayList<Item> items = new ArrayList<Item>();
+    items.add(new Item(item1Name, 50.0, item1Type, item1Desc, item1Owner, time.getCurrentDay()));
+    items.add(new Item(item2Name, 10.0, item2Type, item2Desc, item2Owner, time.getCurrentDay()));
+    items.add(new Item(item3Name, 75.0, item3Type, item3Desc, item3Owner, time.getCurrentDay()));
+    items.add(new Item(item4Name, 5.0, item4Type, item4Desc, item4Owner, time.getCurrentDay()));
+    items.add(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, time.getCurrentDay()));
+    CostSearchStrategy costSearch = new CostSearchStrategy();
+    NameSearchStrategy nameSearch = new NameSearchStrategy();
+
+    ArrayList<Item> costResult = costSearch.search(50.0, items);
+    System.out.println();
+    for(int i = 0; i < costResult.size(); i++) {
+      System.out.println(costResult.get(i).getName().getItemNameAsString());
+    }
+    System.out.println();
+    ArrayList<Item> nameResult = nameSearch.search("ca", items);
+    for(int i = 0; i < nameResult.size(); i++) {
+      System.out.println(nameResult.get(i).getName().getItemNameAsString());
+    }
   }
 }
