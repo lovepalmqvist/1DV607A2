@@ -1,7 +1,6 @@
 package model.interfaces;
 
 import java.util.ArrayList;
-
 import model.Item;
 
 public interface SearchStrategy<T> {

@@ -522,12 +522,6 @@ public class MainMenuUi {
   }
 
   public void printContractState(Contract contract) {
-    if (contract.cancelledState()) {
-      System.out.println("Contract is cancelled");
-    } else if (contract.isActive()) {
-      System.out.println("Contract is active");
-    } else {
-      System.out.println("Contract is inactive");
-    }
+    System.out.println(contract.isActive());
   }
 }

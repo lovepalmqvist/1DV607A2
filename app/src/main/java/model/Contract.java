@@ -2,13 +2,13 @@ package model;
 
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.ArrayList;
+import model.interfaces.ContractStateListener;
 import model.interfaces.Observering;
 
 /**
  * Contract class, implements Observering.
  */
 public class Contract implements Observering {
-  private int contractState;
   private Item item;
   private Member borrower;
   private Member lender;
@@ -17,6 +17,7 @@ public class Contract implements Observering {
   private Integer endDate;
   private boolean isActive;
   private boolean cancelled = false;
+  private ContractStateListener stateListener;
 
   /**
    * Contract constructor.
@@ -34,28 +35,37 @@ public class Contract implements Observering {
     update(time.getCurrentDay());
   }
 
+  public void setStateListener(ContractStateListener listener) {
+    this.stateListener = listener;
+  }
   /**
    * Update method for observer.
    */
   public void update(int state) {
-    if (cancelled == true) {
+    boolean previousActiveState = isActive;
+
+    if (cancelled) {
       return;
     }
     if (borrower == null || lender == null || item == null) {
       return;
     }
-    this.contractState = state;
-    if (contractState == startDate) {
+
+    if (state == startDate) {
       isActive = true;
     }
 
-    if (isActive == true && this.contractState > startDate) {
+    if (isActive && state > startDate) {
       borrower.deductCredits(costPerDay);
       lender.addCredits(costPerDay);
     }
-    if (contractState == endDate) {
+    if (state == endDate) {
       item.endLoan();
       isActive = false;
+    }
+
+    if ((previousActiveState != isActive) && stateListener != null) {
+      stateListener.onContractStateChanged(this);
     }
   }
 

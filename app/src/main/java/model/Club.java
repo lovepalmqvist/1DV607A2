@@ -113,7 +113,7 @@ public class Club {
   /**
    * Start contract method.
    */
-  public void startContract(Member lender, Member borrower, Item item, Integer startDate, Integer endDate) {
+  public Contract startContract(Member lender, Member borrower, Item item, Integer startDate, Integer endDate) {
     boolean active;
     ArrayList<Integer> datesToBook = datesToBook(startDate, endDate);
 
@@ -130,6 +130,8 @@ public class Club {
     borrower.addContract(newContract);
     item.addContract(newContract);
     time.addConctract(newContract);
+
+    return newContract;
   }
 
   public Integer getTime() {
@@ -152,17 +154,8 @@ public class Club {
     return uniqueId.toString();
   }
 
-  public ArrayList<Contract> advanceDay() {
-    ArrayList<Contract> contractsToReturn = new ArrayList<Contract>();
-    for (Contract contract : contracts) {
-      if (contract.getStartDate() == time.getCurrentDay()) {
-        contractsToReturn.add(contract);
-      } else if (contract.getEndDate() == time.getCurrentDay()) {
-        contractsToReturn.add(contract);
-      }
-    }
+  public void advanceDay() {
     time.advanceDay();
-    return contractsToReturn;
   }
 
   /**

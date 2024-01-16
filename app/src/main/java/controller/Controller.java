@@ -10,6 +10,7 @@ import model.enums.ChangeableAspects;
 import model.enums.ChangeableItemTypes;
 import model.enums.ItemType;
 import model.enums.MenuOptions;
+import model.interfaces.ContractStateListener;
 import model.modeltypes.Email;
 import model.modeltypes.ItemName;
 import model.modeltypes.Name;
@@ -21,7 +22,7 @@ import view.MainMenuUi;
 /**
  * The main controller class.
  */
-public class Controller {
+public class Controller implements ContractStateListener {
   MainMenuUi ui;
   Club club;
 
@@ -30,6 +31,11 @@ public class Controller {
     this.ui = ui;
     this.club = club;
   }
+
+  public void onContractStateChanged(Contract contract) {
+    // Logic to handle contract state change
+    ui.printContractState(contract);
+}
 
   /**
    * Main menu.
@@ -84,10 +90,7 @@ public class Controller {
   }
 
   public void advanceDay() {
-    ArrayList<Contract> contracts = club.advanceDay();
-    for (Contract contract : contracts) {
-      ui.printContractState(contract);
-    }
+    club.advanceDay();
   }
 
   private void viewItemInfo() {
@@ -222,7 +225,8 @@ public class Controller {
         return;
       }
     }
-    club.startContract(selectItem.getOwner(), selectedBorrower, selectItem, startTime, endTime);
+    Contract contract = club.startContract(selectItem.getOwner(), selectedBorrower, selectItem, startTime, endTime);
+    contract.setStateListener(this);
   }
 
   private void deleteMember() {
