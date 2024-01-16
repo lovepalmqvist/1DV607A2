@@ -520,4 +520,14 @@ public class MainMenuUi {
   public void printCurrentDay(Integer time) {
     System.out.println("\nCurrent day: " + time);
   }
+
+  public void printContractState(Contract contract) {
+    if (contract.cancelledState()) {
+      System.out.println("Contract is cancelled");
+    } else if (contract.isActive()) {
+      System.out.println("Contract is active");
+    } else {
+      System.out.println("Contract is inactive");
+    }
+  }
 }

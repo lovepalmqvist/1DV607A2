@@ -30,11 +30,8 @@ public class Contract implements Observering {
     setEndDate(endDate);
     setCostPerDay(item.getCost());
     item.loanOut(borrower, daysLoanded);
-    if (startDate == time.getCurrentDay()) {
-      this.isActive = true;
-    } else {
-      this.isActive = false;
-    }
+    this.isActive = false;
+    update(time.getCurrentDay());
   }
 
   /**
@@ -52,13 +49,13 @@ public class Contract implements Observering {
       isActive = true;
     }
 
-    if (isActive == true && this.contractState >= startDate) {
+    if (isActive == true && this.contractState > startDate) {
       borrower.deductCredits(costPerDay);
       lender.addCredits(costPerDay);
     }
     if (contractState == endDate) {
       item.endLoan();
-      isActive = false;      
+      isActive = false;
     }
   }
 

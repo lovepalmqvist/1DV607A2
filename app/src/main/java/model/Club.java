@@ -152,8 +152,17 @@ public class Club {
     return uniqueId.toString();
   }
 
-  public void advanceDay() {
+  public ArrayList<Contract> advanceDay() {
+    ArrayList<Contract> contractsToReturn = new ArrayList<Contract>();
+    for (Contract contract : contracts) {
+      if (contract.getStartDate() == time.getCurrentDay()) {
+        contractsToReturn.add(contract);
+      } else if (contract.getEndDate() == time.getCurrentDay()) {
+        contractsToReturn.add(contract);
+      }
+    }
     time.advanceDay();
+    return contractsToReturn;
   }
 
   /**

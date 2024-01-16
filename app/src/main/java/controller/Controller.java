@@ -3,6 +3,7 @@ package controller;
 import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.util.ArrayList;
 import model.Club;
+import model.Contract;
 import model.Item;
 import model.Member;
 import model.enums.ChangeableAspects;
@@ -69,7 +70,7 @@ public class Controller {
           changeItem();
           break;
         case AdvanceDay:
-          club.advanceDay();
+          advanceDay();
           break;
         case ViewItemInfo:
           viewItemInfo();
@@ -79,6 +80,13 @@ public class Controller {
         default:
           break;
       }
+    }
+  }
+
+  public void advanceDay() {
+    ArrayList<Contract> contracts = club.advanceDay();
+    for (Contract contract : contracts) {
+      ui.printContractState(contract);
     }
   }
 
