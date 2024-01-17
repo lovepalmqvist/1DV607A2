@@ -35,7 +35,7 @@ public class Controller implements ContractStateListener {
   public void onContractStateChanged(Contract contract) {
     // Logic to handle contract state change
     ui.printContractState(contract);
-}
+  }
 
   /**
    * Main menu.

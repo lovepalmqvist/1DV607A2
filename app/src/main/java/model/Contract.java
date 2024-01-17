@@ -38,11 +38,11 @@ public class Contract implements Observering {
   public void setStateListener(ContractStateListener listener) {
     this.stateListener = listener;
   }
+
   /**
    * Update method for observer.
    */
   public void update(int state) {
-    boolean previousActiveState = isActive;
 
     if (cancelled) {
       return;
@@ -51,13 +51,9 @@ public class Contract implements Observering {
       return;
     }
 
+    boolean previousActiveState = isActive;
     if (state == startDate) {
       isActive = true;
-    }
-
-    if (isActive && state > startDate) {
-      borrower.deductCredits(costPerDay);
-      lender.addCredits(costPerDay);
     }
     if (state == endDate) {
       item.endLoan();
@@ -66,6 +62,11 @@ public class Contract implements Observering {
 
     if ((previousActiveState != isActive) && stateListener != null) {
       stateListener.onContractStateChanged(this);
+    }
+
+    if (isActive && state > startDate) {
+      borrower.deductCredits(costPerDay);
+      lender.addCredits(costPerDay);
     }
   }
 
