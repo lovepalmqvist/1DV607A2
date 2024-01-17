@@ -23,7 +23,8 @@ public class Contract implements Observering {
    * Contract constructor.
    */
   public Contract(Item item, Member borrower, Member lender, Integer startDate,
-      Integer endDate, ArrayList<Integer> daysLoanded, boolean isActive, Time time) {
+      Integer endDate, ArrayList<Integer> daysLoanded, boolean isActive, Time time, ContractStateListener listener) {
+    setStateListener(listener);
     setLender(lender);
     setBorrower(borrower);
     setItem(item);
@@ -31,8 +32,14 @@ public class Contract implements Observering {
     setEndDate(endDate);
     setCostPerDay(item.getCost());
     item.loanOut(borrower, daysLoanded);
-    this.isActive = false;
-    update(time.getCurrentDay());
+    if (startDate == time.getCurrentDay()) {
+      this.isActive = true;
+    } else {
+      this.isActive = false;
+    }
+    if (isActive && stateListener != null) {
+      stateListener.onContractStateChanged(this);
+    }
   }
 
   public void setStateListener(ContractStateListener listener) {
@@ -55,6 +62,7 @@ public class Contract implements Observering {
     if (state == startDate) {
       isActive = true;
     }
+
     if (state == endDate) {
       item.endLoan();
       isActive = false;

@@ -225,7 +225,8 @@ public class Controller implements ContractStateListener {
         return;
       }
     }
-    Contract contract = club.startContract(selectItem.getOwner(), selectedBorrower, selectItem, startTime, endTime);
+    Contract contract = club.startContract(selectItem.getOwner(), selectedBorrower, selectItem, startTime, endTime,
+        this);
     contract.setStateListener(this);
   }
 

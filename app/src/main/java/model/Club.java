@@ -5,6 +5,7 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+import model.interfaces.ContractStateListener;
 import model.modeltypes.Email;
 import model.modeltypes.Name;
 import model.modeltypes.PhoneNumber;
@@ -113,7 +114,8 @@ public class Club {
   /**
    * Start contract method.
    */
-  public Contract startContract(Member lender, Member borrower, Item item, Integer startDate, Integer endDate) {
+  public Contract startContract(Member lender, Member borrower, Item item, Integer startDate, Integer endDate,
+      ContractStateListener listener) {
     boolean active;
     ArrayList<Integer> datesToBook = datesToBook(startDate, endDate);
 
@@ -123,7 +125,8 @@ public class Club {
       active = true;
     }
 
-    Contract newContract = new Contract(item, borrower, lender, startDate, endDate, datesToBook, active, time);
+    Contract newContract = new Contract(item, borrower, lender, startDate, endDate, datesToBook, active, time,
+        listener);
 
     contracts.add(newContract);
     lender.addContract(newContract);
