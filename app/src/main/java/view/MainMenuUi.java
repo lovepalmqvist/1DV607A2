@@ -521,7 +521,14 @@ public class MainMenuUi {
     System.out.println("\nCurrent day: " + time);
   }
 
+  /**
+   * Prints the contract state.
+   */
   public void printContractState(Contract contract) {
-    System.out.println(contract.isActive());
+    if (contract.isActive()) {
+      System.out.println(contract.getItem().getObjectName() + "has been loaned out");
+    } else {
+      System.out.println(contract.getItem().getObjectName() + "has been returned");
+    }
   }
 }

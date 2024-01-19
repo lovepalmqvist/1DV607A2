@@ -175,4 +175,15 @@ public class Club {
     }
     return affordableItems;
   }
+
+  /**
+   * Check if borrower has enough credits.
+   */
+  public boolean enoughCredits(int startTime, int endTime, Item selectItem, Member selectedBorrower) {
+    if ((endTime - startTime) * selectItem.getCost() > selectedBorrower.getCredits()) {
+      return false;
+    } else {
+      return true;
+    }
+  }
 }

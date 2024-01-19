@@ -1,6 +1,7 @@
 package model.persistence;
 
 import java.util.ArrayList;
+import model.Context;
 import model.Item;
 import model.Member;
 import model.Time;
@@ -16,7 +17,7 @@ import model.strategies.NameSearchStrategy;
 /**
  * HardCodedData class. 
  */
-public class HardCodedData implements Persistence {
+public class HardCodedData<T> implements Persistence {
   private ArrayList<Member> members = new ArrayList<Member>();
   private ArrayList<Item> items = new ArrayList<Item>();
 
@@ -93,16 +94,22 @@ public class HardCodedData implements Persistence {
     items.add(new Item(item3Name, 75.0, item3Type, item3Desc, item3Owner, time.getCurrentDay()));
     items.add(new Item(item4Name, 5.0, item4Type, item4Desc, item4Owner, time.getCurrentDay()));
     items.add(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, time.getCurrentDay()));
-    CostSearchStrategy costSearch = new CostSearchStrategy();
 
-    ArrayList<Item> costResult = costSearch.search(50.0, items);
-    System.out.println();
+
+
+    System.out.println("Searching for items with cost less than 50.0");
+    Context<Double> context = new Context<Double>();
+    context.setStrategy(new CostSearchStrategy());
+    ArrayList<Item> costResult = context.search(50.0, items);
     for (int i = 0; i < costResult.size(); i++) {
       System.out.println(costResult.get(i).getName().getItemNameAsString());
     }
     System.out.println();
-    NameSearchStrategy nameSearch = new NameSearchStrategy();
-    ArrayList<Item> nameResult = nameSearch.search("ca", items);
+
+    System.out.println("Searching for items that contains ca in their name");
+    Context<String> context2 = new Context<String>();
+    context2.setStrategy(new NameSearchStrategy());
+    ArrayList<Item> nameResult = context2.search("ca", items);
     for (int i = 0; i < nameResult.size(); i++) {
       System.out.println(nameResult.get(i).getName().getItemNameAsString());
     }

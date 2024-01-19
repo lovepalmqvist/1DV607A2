@@ -209,7 +209,7 @@ public class Controller implements ContractStateListener {
     Integer startTime = ui.startTimeInput() + club.getTime();
     Integer endTime = ui.endTimeInput() + club.getTime();
 
-    if ((endTime - startTime) * selectItem.getCost() > selectedBorrower.getCredits()) {
+    if (!club.enoughCredits(startTime, endTime, selectItem, selectedBorrower)) {
       ui.notEnoughCreditsPrint();
       return;
     }
