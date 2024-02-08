@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import model.Context;
 import model.Item;
 import model.Member;
-import model.SearchCriteria;
 import model.Time;
 import model.enums.ItemType;
 import model.modeltypes.Email;
@@ -18,7 +17,7 @@ import model.strategies.NameSearchStrategy;
 /**
  * HardCodedData class.
  */
-public class HardCodedData<T> implements Persistence {
+public class HardCodedData implements Persistence {
   private ArrayList<Member> members = new ArrayList<Member>();
   private ArrayList<Item> items = new ArrayList<Item>();
 
@@ -95,21 +94,18 @@ public class HardCodedData<T> implements Persistence {
     items.add(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, time.getCurrentDay()));
 
     Context context = new Context(items);
-    SearchCriteria criteria = new SearchCriteria();
 
     System.out.println("Searching for items with cost less than 50.0");
-    context.setStrategy(new CostSearchStrategy());
-    criteria.setMaxPrice(50);
-    ArrayList<Item> costResult = context.search(criteria);
+    context.setStrategy(new CostSearchStrategy(50));
+    ArrayList<Item> costResult = context.search();
     for (int i = 0; i < costResult.size(); i++) {
       System.out.println(costResult.get(i).getName().getItemNameAsString());
     }
     System.out.println();
 
     System.out.println("Searching for items that contains 'ca' in their name");
-    context.setStrategy(new NameSearchStrategy());
-    criteria.setName("ca");
-    ArrayList<Item> nameResult = context.search(criteria);
+    context.setStrategy(new NameSearchStrategy("ca"));
+    ArrayList<Item> nameResult = context.search();
     for (int i = 0; i < nameResult.size(); i++) {
       System.out.println(nameResult.get(i).getName().getItemNameAsString());
     }

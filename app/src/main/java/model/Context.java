@@ -18,8 +18,8 @@ public class Context {
     this.strategy = strategy;
   }
 
-  public ArrayList<Item> search(SearchCriteria criteria) {
-    return strategy.search(items, criteria);
+  public ArrayList<Item> search() {
+    return strategy.search(items);
   }
 
 }
