@@ -2,18 +2,19 @@ package model.strategies;
 
 import java.util.ArrayList;
 import model.Item;
+import model.SearchCriteria;
 import model.interfaces.SearchStrategy;
 
 /**
  * CostSearchStrategy class.
  */
-public class CostSearchStrategy implements SearchStrategy<Double> {
+public class CostSearchStrategy implements SearchStrategy {
 
   @Override
-  public ArrayList<Item> search(Double query, ArrayList<Item> items) {
+  public ArrayList<Item> search(ArrayList<Item> items, SearchCriteria criteria) {
     ArrayList<Item> results = new ArrayList<>();
     for (Item item : items) {
-      if (item.getCost() <= query) {
+      if (item.getCost() <= criteria.getMaxPrice()) {
         results.add(item);
       }
     }

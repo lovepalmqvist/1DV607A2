@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import model.Context;
 import model.Item;
 import model.Member;
+import model.SearchCriteria;
 import model.Time;
 import model.enums.ItemType;
 import model.modeltypes.Email;
@@ -15,7 +16,7 @@ import model.strategies.CostSearchStrategy;
 import model.strategies.NameSearchStrategy;
 
 /**
- * HardCodedData class. 
+ * HardCodedData class.
  */
 public class HardCodedData<T> implements Persistence {
   private ArrayList<Member> members = new ArrayList<Member>();
@@ -86,8 +87,6 @@ public class HardCodedData<T> implements Persistence {
     Member item5Owner = members.get(1);
     item5Owner.addItem(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, time.getCurrentDay()));
 
-
-
     ArrayList<Item> items = new ArrayList<Item>();
     items.add(new Item(item1Name, 50.0, item1Type, item1Desc, item1Owner, time.getCurrentDay()));
     items.add(new Item(item2Name, 10.0, item2Type, item2Desc, item2Owner, time.getCurrentDay()));
@@ -95,21 +94,22 @@ public class HardCodedData<T> implements Persistence {
     items.add(new Item(item4Name, 5.0, item4Type, item4Desc, item4Owner, time.getCurrentDay()));
     items.add(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, time.getCurrentDay()));
 
-
+    Context context = new Context(items);
+    SearchCriteria criteria = new SearchCriteria();
 
     System.out.println("Searching for items with cost less than 50.0");
-    Context<Double> context = new Context<Double>();
     context.setStrategy(new CostSearchStrategy());
-    ArrayList<Item> costResult = context.search(50.0, items);
+    criteria.setMaxPrice(50);
+    ArrayList<Item> costResult = context.search(criteria);
     for (int i = 0; i < costResult.size(); i++) {
       System.out.println(costResult.get(i).getName().getItemNameAsString());
     }
     System.out.println();
 
-    System.out.println("Searching for items that contains ca in their name");
-    Context<String> context2 = new Context<String>();
-    context2.setStrategy(new NameSearchStrategy());
-    ArrayList<Item> nameResult = context2.search("ca", items);
+    System.out.println("Searching for items that contains 'ca' in their name");
+    context.setStrategy(new NameSearchStrategy());
+    criteria.setName("ca");
+    ArrayList<Item> nameResult = context.search(criteria);
     for (int i = 0; i < nameResult.size(); i++) {
       System.out.println(nameResult.get(i).getName().getItemNameAsString());
     }
