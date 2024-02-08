@@ -7,18 +7,13 @@ import model.interfaces.SearchStrategy;
  * Context class.
  */
 public class Context {
-  private ArrayList<Item> items;
   private SearchStrategy strategy;
-
-  public Context(ArrayList<Item> items) {
-    this.items = items;
-  }
 
   public void setStrategy(SearchStrategy strategy) {
     this.strategy = strategy;
   }
 
-  public ArrayList<Item> search() {
+  public ArrayList<Item> search(ArrayList<Item> items) {
     return strategy.search(items);
   }
 

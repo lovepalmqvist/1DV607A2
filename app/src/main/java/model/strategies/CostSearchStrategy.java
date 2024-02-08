@@ -1,13 +1,11 @@
 package model.strategies;
 
-import java.util.ArrayList;
 import model.Item;
-import model.interfaces.SearchStrategy;
 
 /**
  * CostSearchStrategy class.
  */
-public class CostSearchStrategy implements SearchStrategy {
+public class CostSearchStrategy extends SearchParent {
   private int maxPrice;
   
 
@@ -16,13 +14,7 @@ public class CostSearchStrategy implements SearchStrategy {
   }
 
   @Override
-  public ArrayList<Item> search(ArrayList<Item> items) {
-    ArrayList<Item> results = new ArrayList<>();
-    for (Item item : items) {
-      if (item.getCost() <= maxPrice) {
-        results.add(item);
-      }
-    }
-    return results;
+  public boolean query(Item item) {
+    return (item.getCost() <= maxPrice);
   }
 }

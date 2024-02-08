@@ -93,11 +93,11 @@ public class HardCodedData implements Persistence {
     items.add(new Item(item4Name, 5.0, item4Type, item4Desc, item4Owner, time.getCurrentDay()));
     items.add(new Item(item5Name, 500.0, item5Type, item5Desc, item5Owner, time.getCurrentDay()));
 
-    Context context = new Context(items);
+    Context context = new Context();
 
     System.out.println("Searching for items with cost less than 50.0");
     context.setStrategy(new CostSearchStrategy(50));
-    ArrayList<Item> costResult = context.search();
+    ArrayList<Item> costResult = context.search(items);
     for (int i = 0; i < costResult.size(); i++) {
       System.out.println(costResult.get(i).getName().getItemNameAsString());
     }
@@ -105,7 +105,7 @@ public class HardCodedData implements Persistence {
 
     System.out.println("Searching for items that contains 'ca' in their name");
     context.setStrategy(new NameSearchStrategy("ca"));
-    ArrayList<Item> nameResult = context.search();
+    ArrayList<Item> nameResult = context.search(items);
     for (int i = 0; i < nameResult.size(); i++) {
       System.out.println(nameResult.get(i).getName().getItemNameAsString());
     }

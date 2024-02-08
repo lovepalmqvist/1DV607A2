@@ -1,13 +1,11 @@
 package model.strategies;
 
-import java.util.ArrayList;
 import model.Item;
-import model.interfaces.SearchStrategy;
 
 /**
  * NameSearchStrategy class.
  */
-public class NameSearchStrategy implements SearchStrategy {
+public class NameSearchStrategy extends SearchParent {
   private String name;
 
   public NameSearchStrategy(String name) {
@@ -15,13 +13,9 @@ public class NameSearchStrategy implements SearchStrategy {
   }
 
   @Override
-  public ArrayList<Item> search(ArrayList<Item> items) {
-    ArrayList<Item> results = new ArrayList<>();
-    for (Item item : items) {
-      if (item.getName().getItemNameAsString().toLowerCase().contains(name.toLowerCase())) {
-        results.add(item);
-      }
-    }
-    return results;
+  public boolean query(Item item) {
+    return (item.getName().getItemNameAsString().toLowerCase().contains(name.toLowerCase()));
   }
+
+
 }

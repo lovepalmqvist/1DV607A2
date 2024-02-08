@@ -9,4 +9,6 @@ import model.Item;
 public interface SearchStrategy {
   ArrayList<Item> search(ArrayList<Item> items);
 
+
+
 }
